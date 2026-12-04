@@ -36,7 +36,7 @@ The night must finish by about 6 AM human time, on one Mac. Run the cheapest lay
 Each night tests more than the change itself:
 
 - **Around the change:** all unit tests (they are cheap, so always all of them), plus layers 4 and 5 for every flow the blast radius reaches (skills/blast-radius), not only the flows that were edited. A change to a shared component re-checks every flow that uses it.
-- **The smoke run, every night, even with nothing changed:** in demo mode, tap through the happy path of every flow on the board marked Live or Working, open and capture every state by id, and run the canary on the human's real account. It answers "does the app still work?" and catches what changed outside the code (an OS update, a server, a partner).
+- **The smoke run, every night, even with nothing changed:** in demo mode, tap through the happy path of every flow on the board marked Live or Working, open and capture every state by id, and run the canary on the human's real account when it is signed in, looking only (never a destructive control). If the account isn't there, the night doesn't fail and doesn't pretend: the smoke run stays in demo mode, the verdict records the real-account check as `not_run`, and the morning debrief asks the human in one line to sign it back in. A night with the check `not_run` can't release under a standing yes (PRINCIPLES.md, "Releases"). It answers "does the app still work?" and catches what changed outside the code (an OS update, a server, a partner).
 - **Everything, once a week:** layer 5 on every flow, not only changed ones, and the performance layer on every screen.
 
 A regression found by any of these goes on the board as a Regression item, with the test or capture that would have caught it added.
