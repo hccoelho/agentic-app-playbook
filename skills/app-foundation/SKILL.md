@@ -82,8 +82,8 @@ Seed it with one approved way to do each of these, chosen from INTENT.md's bets 
 - **CI:** the iOS build and unit tests on the Mac runner; for the server, `tsc`, `prettier --check` and tests (ENGINEERING.md); the secret scan (ci/README.md). All blocking.
 - **States:** a launch argument and a deep link that open any screen state by its id (for example `-state today.offline`, `<app>://state/today.offline`), with fixtures for the data it needs. Once there is a server, the server writes those fixtures: a test runs its real code on seeded situations and saves each response to `packages/contracts/`, and the app's debug states read them, so app fixtures and server can't drift (Wattful: `contracts/home-situations`). Every state in PROTOTYPE.md must be reachable this way; the verify-app skill builds its feature map on it.
 - **Insights:** the golden metrics' events and sources (skills/release-and-operate, "Insights"), and the private owner dashboard that shows them week over week with the board's status, in `apps/dashboard/` behind the owner's sign-in.
-- **Budgets:** copy the default budgets (skills/night-check) into `docs/DEV-FLOW.md` and measure the empty app once, so every later change is compared with a baseline.
-- **The night's heartbeat:** create the empty `night-status` branch and the 7 AM cloud check that reads it (night/README.md, "Heartbeat").
+- **Budgets:** copy the default budgets (skills/night-check, "Budgets") into `docs/DEV-FLOW.md` and measure the empty app once, so every later change is compared with a baseline. Set the size budget from that baseline, below the default when the app allows.
+- **The night's result:** create the empty `night-status` branch and the 7 AM morning debrief task that reads it (night/README.md, "The night's result").
 - **Secrets list:** start the list of keys and tokens with their expiry in `docs/DEV-FLOW.md` (skills/release-and-operate, "Backups, restore and keys"); once there's a server, turn on backups and rehearse one restore.
 - **From the first commit** (ENGINEERING.md): the demo mode, the design system folder with its first components, logging, crash reporting and MetricKit, and product events.
 

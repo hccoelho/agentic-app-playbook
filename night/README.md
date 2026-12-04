@@ -10,7 +10,7 @@ What starts the night check (skills/night-check) on the owner's Mac, unattended.
 2. **Integrate:** only if the verdict says so and the owner's sign-off exists; the release guard (guards/) still checks every merge.
 3. **Token table:** `costs.json` with each stage's cost, turns and token usage, from the `-p` results.
 4. **Weekly, on Sundays:** a prompt audit (`/doctor prompt-audit`) of the app's instruction files, for the retro.
-5. **Retro and summary:** the morning summary and the retro's proposals (skills/chief-of-staff).
+5. **Retro and debrief:** the morning debrief and the retro's proposals (skills/chief-of-staff).
 
 Every call uses:
 
@@ -21,12 +21,12 @@ Every call uses:
 
 Sign-in: a token from `claude setup-token` in `CLAUDE_CODE_OAUTH_TOKEN`, stored in the login keychain and read by the script, so the night works with the screen locked. It lasts a year: put the renewal in the owner's calendar. It can't start Remote Control sessions, which the night doesn't need.
 
-## Heartbeat
+## The night's result
 
-The Mac mini is a single point of failure: asleep, off, out of disk, offline or signed out, the night quietly doesn't run, and nobody notices until the morning has no report. So the night reports that it ran, and something else checks:
+The Mac mini is a single point of failure: asleep, off, out of disk, offline or signed out, the night quietly doesn't run. Nothing polls it (owner, 2026-12-04); the night writes its result and the morning debrief reads it once:
 
 - **The launcher** writes `started`, then `finished` (or `low-disk`, when free space is under `NIGHT_MIN_FREE_GB`), as small files on the app repo's `night-status` branch on GitHub. Create that branch once, empty, at foundation; it is never merged.
-- **A cloud scheduled task** at 7 AM the owner's time reads that branch. No `started`: the Mac didn't start the night (asleep, off, launchd job not loaded). `started` but no `finished`: it crashed, ran out of time or lost its sign-in (the logs in `~/Library/Logs/night/<date>/` say which). Either way it tells the owner in one line, with the likely cause, before they read the morning summary. It runs on Linux and only reads GitHub, so it works when the Mac is down.
+- **The morning debrief** at about 7 AM the owner's time (skills/chief-of-staff, "The morning debrief") reads that branch first, from a cloud scheduled task that only reads GitHub, so it works when the Mac is down. No `started`: the Mac didn't start the night (asleep, off, launchd job not loaded). `started` but no `finished`: it crashed, ran out of time or lost its sign-in (the logs in `~/Library/Logs/night/<date>/` say which). Either way the debrief opens with it, with the likely cause.
 - **Two misses in a row** go on the board as a Bug, and the retro asks why.
 
 ## Hooks the plugin ships

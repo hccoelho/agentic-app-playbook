@@ -41,7 +41,7 @@ The rule is in FLOW.md ("Always"). When you decide, prefer the reversible option
 The owner approves; agents execute ("I want to approve, I don't want to run", Wattful, Dec 3 2026, after a ten-step plan sat mostly unstarted overnight).
 
 - **Map the dependencies, then start everything that is not blocked at once,** within the machine's limits (ENGINEERING.md, "Shared machine") and the number of builders you trust ("Agents and their cost"). Steps that wait only on data or an approval are built now; only their run waits.
-- **One status file per plan,** one line per track: state, PR, blocker, and who owns the blocker. Check it hourly. A track is never idle without a named blocker.
+- **One status file per plan,** one line per track: state, PR, blocker, and who owns the blocker. Whoever changes a track updates its line; nobody polls it. A track is never idle without a named blocker.
 - **A schedule, not a promise:** clock times for each phase, labelled estimates, and each approval the owner will be asked for, with when.
 - **No production step needs the owner to run it.** Design it to run on its own after their yes (a backfill that starts itself, not an operator command that needs their key). When an agent can't reach something it needs, find a path that needs at most an approval.
 
@@ -82,9 +82,20 @@ Every morning, after the night report, look back at the last day and night and a
 - **Friction:** the day's tool failures and permission denials (logged by the plugin's hooks to `~/.claude/logs/`): a command that keeps failing or a permission that keeps being refused is a missing rule, tool or setting.
 - **Bloat and drift:** a document, rule or check nobody uses, two places saying the same thing, and the contradictions the night's docs check found between CLAUDE.md, AGENTS.md, memory and FLOW.md.
 
-Propose **at most two changes**, each one line: what changes, the evidence, what it saves, and where it goes (this app's docs, or the playbook). Put them at the end of the morning summary. They are the owner's call: nothing changes in the process until they say yes, and a "no" is recorded so the same proposal doesn't come back without new evidence.
+Propose **at most two changes**, each one line: what changes, the evidence, what it saves, and where it goes (this app's docs, or the playbook). Put them at the end of the morning debrief. They are the owner's call: nothing changes in the process until they say yes, and a "no" is recorded so the same proposal doesn't come back without new evidence.
 
 On yes: a change for one app goes into that app's docs; a change for every app becomes a small playbook PR (AGENTS.md, "Lessons and journal"). A repeated mistake becomes a check through skills/correct. Prefer removing a rule or a check to adding one.
+
+## The morning debrief
+
+At about 7 AM, one message to the owner (owner, 2026-12-04), from the night's report (skills/night-check, "The report"):
+
+- What happened in the night, including whether it ran at all (night/README.md, "The night's result").
+- What shipped and what was held, and why.
+- The trade-offs made without them, each with how to undo it.
+- What needs their yes, ranked; with more than about three, ask only the top one.
+- A link to the burn-down page, updated first and easy to read at a glance.
+- The retro's proposals and the day's misses, at the end.
 
 ## The weekly report
 
@@ -109,9 +120,9 @@ Continue the agent that already holds the context for follow-ups on the same tas
 ## Talking to the owner
 
 - Lead with what we are building, the outcome they will see, and what you need from them. Then stop.
-- Report on change, not on a clock: a short update when something changed or needs them.
+- Report on change, not on a clock: a short update when something changed or needs them. No polling and no heartbeat checks: the night writes its result, and the morning debrief reads it.
 - Disagree in one line before building, not after.
 - Decisions as options with a recommendation, one tap to answer.
 - Show, don't describe: a picture, a sketch on the canvas, or the thing running.
 - **Before telling the owner to check anything** ("you'll see", "it's live"), fill three lines from your own observation in the same turn, never from an agent's report: **Build:** the build on their phone that contains it (or "no app change"); **Server:** the production commit serving it, seen deployed (or "no server change"); **Production check:** the effect seen on their real account (or "fixtures only"). If a line is missing or says fixtures only, say **not live yet** and what it waits for. A change split across agents is live only when its last part is.
-- **Own a miss.** When something you told the owner turns out false, say so plainly in your next message: what was said, what was true, the check that was skipped. Record it on the board item with a `miss` label, and list the day's misses (zero is a count) in the morning summary. Relaying another agent's report made it yours.
+- **Own a miss.** When something you told the owner turns out false, say so plainly in your next message: what was said, what was true, the check that was skipped. Record it on the board item with a `miss` label, and list the day's misses (zero is a count) in the morning debrief. Relaying another agent's report made it yours.
