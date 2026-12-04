@@ -38,7 +38,7 @@ Give the human one list of what only they can do, each with a link to where it's
 - The app record in App Store Connect, and an internal TestFlight group.
 - An App Store Connect API key for uploads, stored in the build machine's keychain or CI secrets, never in the repo, a PR, a log or a chat.
 - Accounts and keys for each paid or third-party service in the profile (Supabase project, Vercel project, Sentry project, the AI provider), each in the secret store the profile names.
-- Branch protection on `main` (required checks, no force push). Required, not optional: it is the only gate for cloud sessions and project threads, which don't run local hooks. A private repo needs a paid GitHub plan for it (guards/README.md).
+- Lock `main`: required checks, no force push, no deletion, no direct push. Strongly recommended: it is the only automatic gate for cloud sessions and project threads, which don't run local hooks. Tell the human what it protects and let them decide; on a private repo it may need a paid plan (guards/README.md). If they decide not to lock it, the chief of staff's merge check is the gate, and only the chief of staff merges (skills/chief-of-staff, "Holding agents to the playbook").
 
 Work on everything else while the human does this; nothing below waits for it except the first upload.
 
