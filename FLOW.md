@@ -4,7 +4,7 @@ The only statement of how agents work, in the owner's words, Nov 16 2026 (D135, 
 
 ## Why
 
-The owner's eyes are the fastest check of "is this the right thing". Machine checks answer "is it built right", and they are wasted until they have said it is the right thing. So the day is for looking and the night is for checking.
+The owner's eyes are the fastest check of "is this the right thing". Machine checks answer "is it built right", and they are wasted until the owner has said it is the right thing. So the day is for looking and the night is for checking.
 
 ## By day
 
