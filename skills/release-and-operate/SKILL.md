@@ -141,8 +141,8 @@ The morning retro tracks incidents and whether their checks were added (skills/c
 
 ## The human's decisions
 
-1. Decided 2026-12-03: tiers 0 to 2 by day once verified; tier 3 and up at night.
-2. Decided 2026-12-03: with real users, the daily sign-off plus tiers; no per-merge approval.
+1. Decided 2026-12-04, replacing the 2026-12-03 tier split: server changes reach production only at the night's merge to main, bundled with the app; by day they go only to the test server.
+2. Decided 2026-12-03: with real users, the daily sign-off plus tiers; no per-merge approval. A fully green night may stand in for the sign-off only under the human's recorded standing yes (PRINCIPLES.md, "Releases").
 3. Decided 2026-12-03: in an incident, agents may roll back, turn off a flag or pause a rollout alone and tell the human at once; everything else waits for them.
 4. Decided 2026-12-04: two TestFlight rings, developer by day and beta tester from `main`; main never waits on testers.
 
