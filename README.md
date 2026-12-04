@@ -6,6 +6,8 @@ How one person builds and runs mobile apps with autonomous AI agents doing most 
 
 ## The idea in one minute
 
+**The owner** is the one person accountable for an app. They decide what gets built and whether it's right, use it on their own phone, sign off each release, and do or approve anything that can't be undone or speaks in their name: the App Store, money, legal, user data and messages to users. Agents do everything else. Each app has exactly one owner; on a team, others can contribute, but one named person signs off.
+
 - **The owner decides what is right; agents prove it's built right.** The owner's time goes to product calls and to using the app; agents do the building, checking and reporting.
 - **Look by day, check by night.** By day, work lands fast on an integration branch and goes straight to the owner's phone for feedback. At night, agents run a strict gate (CI, design matching, regression, performance, security, App Store readiness, and review by a different model than the builder), and only what passes is merged to `main`. See [FLOW.md](FLOW.md).
 - **The builder never checks its own work.** Reviews, design judgment and validation come from other agents and other models.
