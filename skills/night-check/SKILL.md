@@ -73,6 +73,8 @@ The independent review is joined by the persona for each area the diff touches: 
 
 When the change touches money, alerts, sign-in or data, add a second review by the most capable Claude model that did not build it. Record each reviewer's model and cost in the night report.
 
+Layer 8's security, privacy and compliance reviews each start from a prompt kept in the app repo (`docs/review/<area>.md`): what the app is, the house rules not to flag, and the order to read the callers and tables around every changed line, not the diff alone (Wattful: `docs/review/security.md`, `privacy.md`, `compliance.md`).
+
 The roles run as the plugin's subagents (`agents/`): builder, night checker, design judge and reviewer each have a fixed model, so "never the builder's model" is configuration, not a promise. Codex can't be a Claude Code subagent; the reviewer calls its CLI. In headless runs Fable is billed to usage credits without asking, so the night has a spending cap (night/README.md) and the retro reports reviewer cost.
 
 The night is started by `night/run-night.sh` (night/README.md), never by a session that happens to be open.
@@ -103,7 +105,7 @@ Use skills/blast-radius to decide the reach of anything you don't fully trust.
 
 Write one night report per run, in the app repo at `docs/nights/<YYYY-MM-DD>.md`:
 
-- The gate table with each layer's result, the commands or CI run behind it, and links to the evidence.
+- The gate table with each layer's result, the commands or CI run behind it, and links to the evidence. The machine record of each run is **green** (every step ran here and passed), **partial** (a step was skipped and none failed; the report links the earlier proof of each skipped step) or **red**, and a rerun adds a record, never overwrites one (Wattful: `overnight.py`).
 - Fixed, decided and held items, one line each.
 - How long each layer took, and anything that ran out of time, for the morning retro (skills/chief-of-staff, "The retro").
 - The morning summary for the owner: five lines, what shipped, what was held and why, and the one decision they need to make first. With more than about three held items, rank them and ask only the top one; the rest wait their turn on the board.

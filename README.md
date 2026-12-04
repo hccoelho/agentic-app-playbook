@@ -28,6 +28,8 @@ In Claude Code, run:
 
 This installs every skill in `skills/` as one plugin, so app repos don't need their own copies. The plugin has no version number on purpose: each update takes the latest commit here. To update, run `/plugin marketplace update agentic-app-playbook`, or turn on auto-update for it in `/plugin`. It needs Claude Code 2.1.275 or later. On older versions, run `/plugin marketplace add hccoelho/agentic-app-playbook` first, then `/plugin install agentic-app-playbook@agentic-app-playbook`.
 
+The plugin's SessionStart hook prints FLOW.md. Remove any older SessionStart hook of your own that prints FLOW.md or a skill from another clone, or two versions load at every start.
+
 ## How to use it
 
 - **Humans:** read PRINCIPLES.md once, then use the PR template and checklists as you work.

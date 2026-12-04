@@ -22,6 +22,12 @@ The app is in one mode at a time. The chief of staff records the date it changes
 
 Thresholds are bets in `docs/DEV-FLOW.md` (default: crash-free sessions under 99.5%, or a new error group affecting more than 1% of sessions in an hour), measured from Sentry and MetricKit.
 
+## What the sign-off covers
+
+The sign-off names a test build, so it covers the commit that build was made from. The release head may differ from it only in tests, docs or CI configuration, which can't change what ships; the night report names both commits and lists the paths between them. Any other difference needs a new test build and sign-off. (Not yet enforced: gate A checks that the sign-off exists, not its commit.)
+
+A change to the day's sign-off (an extra release, a different build) is a new file beside it, `<YYYY-MM-DD>.<label>` (Wattful: `2026-11-26.nov25-releases`), never an edit of the original. The guard reads only the day's file.
+
 ## Risk tiers: what the owner approves by name
 
 The builder names the tier in its PR; the night confirms it. A change takes the highest tier anything in it touches.
