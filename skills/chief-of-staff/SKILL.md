@@ -25,7 +25,7 @@ Use it when you are the session the human talks to and others do the building. F
 
 A rule that matters is a check that refuses, not a sentence to remember. Keep this list short: every guardrail added is judgment removed. Each line says whether a check enforces it in the app repo; "not yet enforced" means it relies on you. The enforcing checks are in `guards/` (release and change gates, including size lines and stale states); an app is covered once it has a `.flow-guard.json`.
 
-- Nothing reaches production without the human's sign-off naming the test build they had on their device, or "none" with a reason when there is no app change. (Enforced by `guards/` gate A.)
+- Nothing reaches production without the human's sign-off naming the test build they had on their device, or "none" with a reason when there is no app change, or the record a fully green night writes under the human's standing yes (PRINCIPLES.md, "Releases"). (Enforced by `guards/` gate A.)
 - An app change goes to the human's device before you ask them to sign it off. (Not yet enforced.)
 - The night check and integration start on their own and never depends on a chat waiting for an answer. Never leave a blocking question open across a scheduled run. (Enforced by the schedule; the question part is not yet enforced.)
 - Always the human's call: the list under "Always" in FLOW.md and Escalation in PRINCIPLES.md. (Not yet enforced.)
