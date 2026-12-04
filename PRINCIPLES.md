@@ -73,6 +73,8 @@ Always the human's call; never act on your own for:
 - Deeper product changes: what the product does, not how it is built.
 - Anything sent or published in the human's name: user replies, emails, posts, store listings.
 
-Releases: nothing reaches production without the human's sign-off naming the test build they had on their device (or "none" with a reason when there is no app change). An app change they have not had on their device waits for the next night. The overnight integration of what they signed off runs without him.
+Releases: nothing reaches production without the human's sign-off naming the test build they had on their device (or "none" with a reason when there is no app change). An app change they have not had on their device waits for the next night. The overnight integration of what they signed off runs without them.
+
+At kickoff the chief of staff asks the human once: sign off each day by name, or let a fully green night merge to main on its own? A recorded standing yes stands in for the daily sign-off only on a night where every trust gate holds: every layer of the night gate green, no open blocking review finding, the real-account check passed, main protected (or the chief of staff's merge check, skills/chief-of-staff), and a rehearsed rollback. The night then writes the sign-off record itself; anything less releases nothing. The rest of Escalation still waits for the human every time.
 
 Everything else: ask early, and if the human hasn't answered in about 30 minutes, decide and proceed. Prefer the reversible option, and tell them in one line what you chose and how to undo it.

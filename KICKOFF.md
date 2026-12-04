@@ -12,7 +12,7 @@ flowchart LR
 
 | Phase | Human | Chief of staff | Leaves behind | Gate | Skill |
 |---|---|---|---|---|---|
-| 1. Alignment | States the hypothesis, answers six to eight questions, challenges | Restates, asks only the gaps, challenges, records foundation bets | `docs/INTENT.md` | Explicit yes to the intent | [understand](skills/understand/SKILL.md) |
+| 1. Alignment | States the hypothesis, answers six to eight questions, challenges | Restates, asks only the gaps, challenges, records foundation bets, and asks whether a fully green night may merge without the daily sign-off (PRINCIPLES.md, "Releases") | `docs/INTENT.md` | Explicit yes to the intent | [understand](skills/understand/SKILL.md) |
 | 2. Sketch | Names apps they like, picks a direction, taps through the sketch | Reads the references, composes directions, sketches the key flow | The direction at the top of `docs/PROTOTYPE.md`, the sketch | Human picks a direction; sketch matches their picture | [sketch](skills/sketch/SKILL.md) |
 | 3. Foundation | Creates accounts and keys | Sets up the monorepo, stack, environments, guards, CI, status page | The repo, `ARCHITECTURE.md`, the status page | Fresh clone builds, opens a state by id; CI green; status page live | [app-foundation](skills/app-foundation/SKILL.md) |
 | 4. Runway | Approves the order | Splits the first flows into READY items | The board | Human approves | [chief-of-staff](skills/chief-of-staff/SKILL.md) |
