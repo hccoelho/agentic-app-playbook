@@ -46,7 +46,7 @@
         "hooks": [
           {
             "type": "prompt",
-            "prompt": "If this session is running the night check (skills/night-check), allow it to stop only once the night report exists with a result for every layer, the token and cost table, and the morning summary. For any other session, allow it to stop."
+            "prompt": "If this session is running the night check (skills/night-check), allow it to stop only once the night report exists with a result for every layer, the token and cost table, and the morning debrief. For any other session, allow it to stop."
           }
         ]
       }

@@ -22,6 +22,23 @@ The app is in one mode at a time. The chief of staff records the date it changes
 
 Thresholds are bets in `docs/DEV-FLOW.md` (default: crash-free sessions under 99.5%, or a new error group affecting more than 1% of sessions in an hour), measured from Sentry and MetricKit.
 
+## TestFlight rings
+
+Two rings, in every mode (owner, 2026-12-04):
+
+| Ring | Who | Builds | When |
+|---|---|---|---|
+| Developer | The owner's phone and internal testers | Local test builds from the integration branch | By day, at once (FLOW.md step 3) |
+| Beta tester | Outside testers (in Solo, nobody yet) | The official build from `main` | After the night's merge (FLOW.md step 5) |
+
+Main is never blocked by the rings. The night merges on the owner's sign-off and the gate; it never waits for testers to try a build. What testers report comes back as board items for a later day, and a bad build is stopped as in Incidents.
+
+## What the sign-off covers
+
+The sign-off names a test build, so it covers the commit that build was made from. The release head may differ from it only in tests, docs or CI configuration, which can't change what ships; the night report names both commits and lists the paths between them. Any other difference needs a new test build and sign-off. (Not yet enforced: gate A checks that the sign-off exists, not its commit.)
+
+A change to the day's sign-off (an extra release, a different build) is a new file beside it, `<YYYY-MM-DD>.<label>` (Wattful: `2026-11-26.nov25-releases`), never an edit of the original. The guard reads only the day's file.
+
 ## Risk tiers: what the owner approves by name
 
 The builder names the tier in its PR; the night confirms it. A change takes the highest tier anything in it touches.
@@ -87,7 +104,7 @@ Every app tracks the same core metrics from its first release, so apps can be co
 
 Sources: Sentry, MetricKit, App Store Connect analytics, the server's logs, product events named by flow and state id, and the night's cost table. The thresholds that stop a rollout come from the system column; the business column decides what to build next.
 
-**Decisions from metrics.** A metric that moves more than its normal range week over week gets one line in the morning summary with a likely cause; a fall in a golden metric after a release is treated as a regression (skills/night-check) and can turn the feature's flag off as an incident action.
+**Decisions from metrics.** A metric that moves more than its normal range week over week gets one line in the morning debrief with a likely cause; a fall in a golden metric after a release is treated as a regression (skills/night-check) and can turn the feature's flag off as an incident action.
 
 **The weekly report.** Every Monday morning the chief of staff sends the owner one page: the golden metrics week over week with a one-line reading each, what shipped, what was held, cost and tokens, and at most three suggestions, each with its evidence.
 
@@ -127,6 +144,7 @@ The morning retro tracks incidents and whether their checks were added (skills/c
 1. Decided 2026-12-03: tiers 0 to 2 by day once verified; tier 3 and up at night.
 2. Decided 2026-12-03: with real users, the daily sign-off plus tiers; no per-merge approval.
 3. Decided 2026-12-03: in an incident, agents may roll back, turn off a flag or pause a rollout alone and tell the owner at once; everything else waits for them.
+4. Decided 2026-12-04: two TestFlight rings, developer by day and beta tester from `main`; main never waits on testers.
 
 ## Red flags
 
