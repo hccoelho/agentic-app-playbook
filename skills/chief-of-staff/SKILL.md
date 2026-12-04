@@ -38,7 +38,7 @@ The rule is in FLOW.md ("Always"). When you decide, prefer the reversible option
 
 ## Running an approved plan
 
-The human approves; agents execute ("I want to approve, I don't want to run", Wattful, Dec 3 2026, after a ten-step plan sat mostly unstarted overnight).
+The human approves; agents execute (a human's words, after a ten-step plan sat mostly unstarted overnight: "I want to approve, I don't want to run").
 
 - **Map the dependencies, then start everything that is not blocked at once,** within the machine's limits (ENGINEERING.md, "Shared machine") and the number of builders you trust ("Agents and their cost"). Steps that wait only on data or an approval are built now; only their run waits.
 - **One status file per plan,** one line per track: state, PR, blocker, and who owns the blocker. Whoever changes a track updates its line; nobody polls it. A track is never idle without a named blocker.

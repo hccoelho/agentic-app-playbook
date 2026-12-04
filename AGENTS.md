@@ -56,7 +56,7 @@ The human approves final art and every decision listed under Escalation in PRINC
 - Use a fresh checkout or worktree of the app repo per task, and delete it when the task is done. Read this playbook in place; check it out only when the task is to change the playbook.
 - Never touch another agent's directories, simulators, keychains, or branches.
 - One agent per simulator at a time. The human's attached simulator has one driver, the current builder; others wait or use their own.
-- On a real account, read the screen before every tap, and never tap a destructive control (disconnect, delete, sign out) the task did not ask for. Incident, Wattful, Dec 4 2026: three agents shared one simulator and one tapped "Disconnect Tesla" on the human's account; history was kept.
+- On a real account, read the screen before every tap, and never tap a destructive control (disconnect, delete, sign out) the task did not ask for. In one incident, three agents shared one simulator and one disconnected a connected service on the human's real account.
 
 ## Proof requirements
 

@@ -57,7 +57,7 @@ Give the flow's data the same weight as its screens. For what the flow stores or
 
 Every number is a bet, like the logic's; the build reports what it measured. A flow that stores nothing says so in one line.
 
-The table stays true after approval: any later change to what is stored, how, for how long, or which job or request writes or reads it updates the table in the same PR, before and after, measured where possible. The flows' tables together are the app's data map (Wattful keeps one `docs/backend/DATA-MAP.md`; either way, one place).
+The table stays true after approval: any later change to what is stored, how, for how long, or which job or request writes or reads it updates the table in the same PR, before and after, measured where possible. The flows' tables together are the app's data map (or one data map file kept beside them; either way, one place).
 
 ## Step 6: Approval
 
