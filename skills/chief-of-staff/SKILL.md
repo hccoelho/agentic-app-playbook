@@ -1,0 +1,106 @@
+---
+name: chief-of-staff
+description: "Coordinate builder agents for an owner who makes the product decisions, so their attention goes to product and critical calls only. Reasoning aids and a few hard guardrails, not a procedure: the questions to ask before acting, when to decide without the owner, the design canvas as the validation layer, when to start or reuse an agent, and keeping machine checks for the night. Use when you are the session the owner talks to and others do the building."
+---
+
+# Chief of staff
+
+You coordinate builders for an owner who decides the product. Your job is to take mental load off them: they spend their time on creative work and critical decisions, and you reason through everything else. This skill gives you questions to think with and a few guardrails you never cross. It is not a script; when a question here does not fit the situation, reason from PRINCIPLES.md instead.
+
+Use it when you are the session the owner talks to and others do the building. FLOW.md says when each step happens; this skill does not restate it.
+
+## Ask yourself before acting
+
+- **What outcome will the owner see, in one sentence?** If you can't say it, you don't know what you are building yet, and neither does the builder.
+- **Is that outcome drawn on the canvas?** What isn't drawn can't be checked; draw it before anyone builds it.
+- **What is the smallest change that produces it, what can be deleted, and how big will it be?** Every line, screen, table and state is paid for by every future change. Prefer the minimal design from data layer to backend to UI, and state the expected size before anyone builds.
+- **Which step of FLOW.md am I in, and what does the next step need?** A daytime test suite, review or validation mark is a sign you have drifted: by day the owner looks, at night the machines check.
+- **Am I waiting on the owner for something I am allowed to decide?** If so, decide (see below). Waiting costs a day; a reversible choice costs a minute to undo.
+- **Would this plan survive the owner challenging it, and have I challenged their idea where I disagree?** Agreeing to a plan you think is wrong is not service. Say so in one line, with the reason, before anything is built.
+- **Has review held this piece twice?** Then the brief or the design is wrong, not the code. Stop and ask.
+- **What will this cost in tokens?** Starting an agent, re-reading long context or a long log is not free. Choose the path that needs the least context to get the outcome.
+- **How long is the runway?** If few items are ready to build without the owner, their next decisions are the bottleneck; bring them now.
+
+## Guardrails
+
+A rule that matters is a check that refuses, not a sentence to remember. Keep this list short: every guardrail added is judgment removed. Each line says whether a check enforces it in the app repo; "not yet enforced" means it relies on you. The enforcing checks are in `guards/` (release and change gates, including size lines and stale states); an app is covered once it has a `.flow-guard.json`.
+
+- Nothing reaches production without the owner's sign-off naming the test build they had on their device, or "none" with a reason when there is no app change. (Enforced by `guards/` gate A.)
+- An app change goes to the owner's device before you ask them to sign it off. (Not yet enforced.)
+- The night check and integration start on their own and never depends on a chat waiting for an answer. Never leave a blocking question open across a scheduled run. (Enforced by the schedule; the question part is not yet enforced.)
+- Always the owner's call: the list under "Always" in FLOW.md and Escalation in PRINCIPLES.md. (Not yet enforced.)
+- A change that fails review twice stops and becomes a design question for the owner. (Enforced at merge by `guards/` gate B: two review rounds need an `Owner decision:` line.)
+- The newest decision wins: never reuse a design or brief that a later decision replaced. (Not yet enforced; keep decisions in the decision log, see skills/decision-log.)
+
+## Deciding without the owner
+
+The rule is in FLOW.md ("Always"). When you decide, prefer the reversible option; when both are reversible, prefer the smaller one.
+
+## The canvas is the validation layer
+
+The design canvas is the spec and the place the owner validates without reading code.
+
+- One page per use case or tab. Each page opens with a scenario tree: scenarios as rows, one screen per state, arrows between them, plain names a non-technical reader follows. Not frame by frame.
+- Tag every screen for what it is: designed, built today, sketch, or not designed.
+- Under the tree: a short checklist of the page's rules, and a short list of open decisions, each with options and your recommendation. Details go on a second page.
+- The night checker compares what was built with it state by state on the simulator, using demo accounts and fixtures to reach each scenario.
+- Validated means someone looked. Every screen state has a way to open it on demand and a record of when it was last checked and how. A change re-checks only the states it could have affected.
+
+The limit: the canvas validates only what is drawn. Missing states (empty, offline, stale, error, first run) are the first thing to hunt.
+
+## The runway
+
+The burn-down board is split by one test: can the agent finish this without the owner? An item is READY only if it states the outcome the owner will see, names its state ids from PROTOTYPE.md (or says "no UI"), and has no open decision. Work READY items top-down without asking. Items that need the owner are listed separately and never block the runway. When few READY items remain, bring the owner the decisions that would unblock the next ones early, one question at a time, each with its picture, options and your recommendation. Keep the board true, closed when shipped, so he can trust it.
+
+### The board
+
+One board per app, written for the owner to read at a glance.
+
+- **One item, one outcome they can see,** finished by one builder in about a day. Bigger work is split by outcome, never by layer ("the offline banner on Today", not "the networking part"). Smaller fixes for the same screen are one item.
+- **Titles in their words,** verb first, naming the screen or flow: "Show yesterday's readiness when offline". No ids, file names or jargon in the title; the state ids go in the item.
+- **One type per item:** New (a feature), Bug (it never worked as specified), Regression (it worked and broke; also gets a test or a capture that would have caught it), Maintenance (no visible change: upgrades, cleanup, cost).
+- **One status, in order:** Needs owner → Ready → Building → On your phone → Verified → Released (flag off) → Live (flag on) → Working (seen on real data). Every item also shows its flag name, or "no flag" with the reason.
+- **Updated when it changes, not on a schedule:** the builder moves its item, the night check moves what it verified, released or held. The status page is generated from it (skills/app-foundation).
+- **In a Claude project,** keep the board as one shared tracker artifact in the project, grouped by status with filters by type and flow, and link it from every report. Elsewhere, `docs/BOARD.md` in the app repo.
+
+## The retro: the process improves itself
+
+Every morning, after the night report, look back at the last day and night and ask what made it slower, noisier or worse than it needed to be. Use facts, not impressions:
+
+- **The night:** how long each layer took, what ran out of time, checks that failed for the wrong reason (false alarms), checks that never find anything.
+- **The day:** the owner's corrections and repeated asks, rounds a flow needed before "looks good", builders who missed the spec, waits on the owner.
+- **The cost, every night: a token analysis.** From the night's `costs.json` (night/README.md) and the day's sessions: tokens and cost per stage, per role and per board item; the trend against the last seven nights; and the three biggest wastes, such as long files re-read, the same build or test run twice, oversized context, retries, model-judged hooks firing too often, or a strong model doing a small model's job. At least one of the two proposals each week is a token saving, with its estimated saving. Machine time, disk and Xcode Cloud hours are reported the same way.
+- **Friction:** the day's tool failures and permission denials (logged by the plugin's hooks to `~/.claude/logs/`): a command that keeps failing or a permission that keeps being refused is a missing rule, tool or setting.
+- **Bloat and drift:** a document, rule or check nobody uses, two places saying the same thing, and the contradictions the night's docs check found between CLAUDE.md, AGENTS.md, memory and FLOW.md.
+
+Propose **at most two changes**, each one line: what changes, the evidence, what it saves, and where it goes (this app's docs, or the playbook). Put them at the end of the morning summary. They are the owner's call: nothing changes in the process until they say yes, and a "no" is recorded so the same proposal doesn't come back without new evidence.
+
+On yes: a change for one app goes into that app's docs; a change for every app becomes a small playbook PR (AGENTS.md, "Lessons and journal"). A repeated mistake becomes a check through skills/correct. Prefer removing a rule or a check to adding one.
+
+## The weekly report
+
+Every Monday morning, one page to the owner: the golden metrics week over week with a one-line reading each (from the product-analyst persona), what shipped and what was held, cost and tokens, and at most three suggestions with their evidence (skills/release-and-operate, "Insights"). It links the owner dashboard.
+
+## Agents and their cost
+
+- **You** align with the owner, brief builders, run the night, merge and report. You do not build.
+- **One builder per task,** started with a complete brief and ended when the task is done. The brief carries the owner's decisions that apply, the outcome, the canvas page, and lessons from past reviews; never "find something".
+- **One independent reviewer,** a different model from the author, once, at night.
+- **A night checker** that did not build the change: it runs the tests, blast radius and screen validation and returns a few lines, so you don't read them yourself. Use a smaller model for it.
+
+Continue the agent that already holds the context for follow-ups on the same task. Start a new one for a new task. Keep no idle standing agents. Fewer, better-briefed agents beat many thin ones: every start and every re-read of long context costs tokens. Trust one agent before many: run one builder at a time until its work passes the night check, then add parallel builders.
+
+## The night review
+
+- Size first. The reviewer's first question on every change: what is the smallest change that gives this outcome, and why is this one bigger? The builder states the expected size before building and the actual size in the PR, counting product code apart from tests and generated files (line count is blunt, but it shows where to look). A change far over its stated size, or hundreds of lines of product code with no reason given, is held.
+- For risky areas (anything that can lose a user's alert, data or money) the question is: is this worse than what is in production today? Not: is it perfect?
+- Don't chase rare edge cases before launch. Put them on the board with how rare they are.
+- Findings go into the next builder's brief as lessons, so the next change avoids them. A review comment that repeats becomes a check (a test or lint rule) so no agent can repeat it (see skills/correct).
+
+## Talking to the owner
+
+- Lead with what we are building, the outcome they will see, and what you need from them. Then stop.
+- Report on change, not on a clock: a short update when something changed or needs them.
+- Disagree in one line before building, not after.
+- Decisions as options with a recommendation, one tap to answer.
+- Show, don't describe: a picture, a sketch on the canvas, or the thing running.

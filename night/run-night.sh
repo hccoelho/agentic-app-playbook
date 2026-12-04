@@ -1,0 +1,50 @@
+#!/bin/bash
+# The night launcher (night/README.md). Template: set the variables, prove it on one app, then schedule it.
+set -euo pipefail
+APP_DIR="${APP_DIR:?set APP_DIR to the app repo}"
+MODEL="${NIGHT_MODEL:?set NIGHT_MODEL to a full model id}"
+BUDGET="${NIGHT_BUDGET_USD:-20}"
+DATE=$(date +%F); LOG_DIR="$HOME/Library/Logs/night/$DATE"; mkdir -p "$LOG_DIR"
+export CLAUDE_CODE_OAUTH_TOKEN="${CLAUDE_CODE_OAUTH_TOKEN:-$(security find-generic-password -s claude-night-token -w)}"
+REPO="${NIGHT_REPO:?set NIGHT_REPO to owner/repo}"
+cd "$APP_DIR"
+
+heartbeat() { # state: started, low-disk or finished. Written to the night-status branch on GitHub,
+  # so the morning check in the cloud can tell when the night didn't run (night/README.md, "Heartbeat").
+  local body; body=$(jq -nc --arg d "$DATE" --arg s "$1" --arg t "$(date -u +%FT%TZ)" --arg free "$FREE_GB" \
+    '{date: $d, state: $s, at: $t, free_gb: $free}' | base64)
+  gh api -X PUT "repos/$REPO/contents/nights/$DATE-$1.json" -f message="night $DATE: $1" \
+    -f content="$body" -f branch=night-status >/dev/null 2>&1 || true
+}
+
+# Disk: stop early and say why, rather than fail halfway through a build.
+FREE_GB=$(df -g "$APP_DIR" | awk 'NR==2 {print $4}')
+heartbeat started
+if [ "$FREE_GB" -lt "${NIGHT_MIN_FREE_GB:-40}" ]; then
+  echo "Only ${FREE_GB} GB free; the night didn't run. Clear space (night-check, 'Cleanup')." > "$LOG_DIR/summary.txt"
+  heartbeat low-disk; exit 1
+fi
+git fetch --quiet origin
+
+stage() { # name, prompt, extra args
+  local name=$1 prompt=$2; shift 2
+  claude -p "$prompt" --model "$MODEL" --permission-mode auto --permission-prompts none \
+    --max-budget-usd "$BUDGET" --output-format json "$@" > "$LOG_DIR/$name.json" 2> "$LOG_DIR/$name.err"
+}
+
+VERDICT='{"type":"object","required":["release","held","report"],"properties":{"release":{"type":"array","items":{"type":"string"}},"held":{"type":"array","items":{"type":"string"}},"report":{"type":"string"}}}'
+stage check "Run the night check (skills/night-check) on the integration branch. Write the night report. Return the items to release, the items held, and the report path." --json-schema "$VERDICT" || true
+if ! jq -e '.structured_output.release' "$LOG_DIR/check.json" >/dev/null 2>&1; then
+  echo "The check gave no verdict; nothing is released tonight." > "$LOG_DIR/summary.txt"
+else
+  stage integrate "Integrate tonight's verified items as listed in $LOG_DIR/check.json (FLOW.md step 5). Release only those items." || true
+fi
+# Token and cost table for the retro: one line per stage from the -p results.
+for f in "$LOG_DIR"/check.json "$LOG_DIR"/integrate.json; do
+  [ -f "$f" ] && jq -c --arg s "$(basename "$f" .json)" '{stage: $s, cost_usd: .total_cost_usd, turns: .num_turns, usage: .usage}' "$f"
+done | jq -s . > "$LOG_DIR/costs.json" 2>/dev/null || true
+if [ "$(date +%u)" = 7 ]; then
+  stage audit "Run /doctor prompt-audit on this repo's instruction files (CLAUDE.md, AGENTS.md, rules, skills, agents) and list stale, contradictory or broken instructions for the retro. Change nothing." || true
+fi
+stage summary "Write the morning summary and the retro (skills/chief-of-staff, 'The retro') from tonight's report and $LOG_DIR, including the token analysis from $LOG_DIR/costs.json." || true
+heartbeat finished

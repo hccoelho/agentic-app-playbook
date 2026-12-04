@@ -1,0 +1,85 @@
+{
+  "hooks": {
+    "SubagentStop": [
+      {
+        "matcher": "^agentic-app-playbook:builder$",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "The builder wants to stop. Allow it only if its last messages include a narrated video path (or a screenshot with a reason nothing moves) and a line saying which state ids it checked against the canvas, on which screen sizes. Otherwise say what is missing."
+          }
+        ]
+      },
+      {
+        "matcher": "^agentic-app-playbook:night-checker$",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "The night checker wants to stop. Allow it only if it reported a result and evidence for every layer of the night gate (skills/night-check), or said which layers were skipped and why. Otherwise say which layers are missing."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.flow-guard.json\"; [ -f \"$f\" ] && cat \"${CLAUDE_PLUGIN_ROOT}/FLOW.md\" || true"
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "A task is being marked complete. Allow it only if the conversation shows its evidence: for a build, the video and the state ids checked; for a night layer, its command, result and evidence path; for a fix, the failing check before and the passing check after. Otherwise say what evidence is missing."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "If this session is running the night check (skills/night-check), allow it to stop only once the night report exists with a result for every layer, the token and cost table, and the morning summary. For any other session, allow it to stop."
+          }
+        ]
+      }
+    ],
+    "InstructionsLoaded": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mkdir -p \"$HOME/.claude/logs\" && { date -u +%FT%TZ; cat; echo; } >> \"$HOME/.claude/logs/instructions-loaded.log\""
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mkdir -p \"$HOME/.claude/logs\" && { date -u +%FT%TZ; cat; echo; } >> \"$HOME/.claude/logs/tool-failures.log\""
+          }
+        ]
+      }
+    ],
+    "PermissionDenied": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mkdir -p \"$HOME/.claude/logs\" && { date -u +%FT%TZ; cat; echo; } >> \"$HOME/.claude/logs/permission-denied.log\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "agentic-app-playbook",
+  "description": "Skills that put the agentic app playbook into practice: verify an app, check a change's blast radius, turn repeat mistakes into checks, keep a decision log, coordinate builder agents.",
+  "author": {
+    "name": "Henrique Coelho"
+  },
+  "homepage": "https://github.com/hccoelho/agentic-app-playbook",
+  "repository": "https://github.com/hccoelho/agentic-app-playbook",
+  "skills": "./skills"
+}

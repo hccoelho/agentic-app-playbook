@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "agentic-app-playbook",
+  "description": "The agentic app playbook's agent skills, installed straight from this repo.",
+  "owner": {
+    "name": "Henrique Coelho",
+    "url": "https://github.com/hccoelho"
+  },
+  "plugins": [
+    {
+      "name": "agentic-app-playbook",
+      "source": "./",
+      "description": "Skills that put the agentic app playbook into practice: verify an app, check a change's blast radius, turn repeat mistakes into checks, keep a decision log, coordinate builder agents."
+    }
+  ]
+}
