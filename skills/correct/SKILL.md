@@ -29,7 +29,7 @@ Fix the most frequent classes first, one small PR each (PRINCIPLES.md, small and
 
 Keep a table in the app repo's `AGENTS.md` pairing each rule with what enforces it (an architecture boundary, a type, a check, a test, or "written rule only"). When the human corrects an agent, fix the mistake and add the rule. If the rule was already there and nothing enforces it, it's a repeat: fix it at a higher level in the same change. Remove a rule once its mistake can't happen.
 
-A lesson that applies to every app goes to this playbook as a small PR, following "Adding a lesson" in README.md. Changes to PRINCIPLES.md need the human's explicit sign-off.
+A lesson that applies to every app goes to this playbook as a small PR, following AGENTS.md, "How the playbook evolves". Changes to PRINCIPLES.md need the human's explicit sign-off.
 
 ## Reply
 

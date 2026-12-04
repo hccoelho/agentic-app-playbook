@@ -53,7 +53,7 @@ The plugin's SessionStart hook prints FLOW.md. Remove any older SessionStart hoo
 
 ## Contributing
 
-Issues and PRs are welcome, especially lessons from your own agent-built apps. The bar for a new rule: a failure that happened at least twice, the rule in plain words, one line of why, and where possible an automated check instead (see `ci/README.md`). Rules that only add process without a demonstrated failure are declined.
+Issues and PRs are welcome, especially lessons from your own agent-built apps. Lessons arrive and are reviewed the way [AGENTS.md, "How the playbook evolves"](AGENTS.md#how-the-playbook-evolves) describes. The bar for a new rule: a failure that happened at least twice, the rule in plain words, one line of why, and where possible an automated check instead (see `ci/README.md`). Rules that only add process without a demonstrated failure are declined.
 
 ## Licence
 

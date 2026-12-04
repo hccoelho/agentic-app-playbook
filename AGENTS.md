@@ -80,7 +80,19 @@ Agents drift when they read a stale or second copy of a rule, or lose the rule a
 The personas, reviewer and night checker keep project memory (`.claude/agent-memory/<agent>/`, committed): short notes on what they missed or caught that's specific to this app, written after an incident or a retro and reviewed like code. Memory holds lessons, never rules: a lesson that should bind every agent becomes a check or a playbook change.
 
 
-A lesson that should change how all apps work becomes a small playbook PR that the human approves (see "Adding a lesson" in README.md); a lesson for one app goes into that app's docs. Notable moments go into `journal/<date>.md` here, written to be publishable, with no personal or customer data.
+A lesson that should change how all apps work becomes a small playbook PR that the human approves (see "How the playbook evolves" below); a lesson for one app goes into that app's docs. Notable moments go into `journal/<date>.md` here, written to be publishable, with no personal or customer data.
+
+## How the playbook evolves
+
+Apps and the playbook live in separate places (each app in its own repo and project), and they can't message each other. GitHub is the channel: lessons travel as PRs to the playbook, and changes reach apps through the plugin.
+
+1. **In the app:** the morning retro (skills/chief-of-staff, "The retro") sorts each lesson the human accepted. If it's for this app only, it goes into the app's docs. If it might help every app, the chief of staff asks the app's human first: "Share this with every app?" Nothing leaves the app without that yes.
+2. **The lesson PR:** one lesson per PR, using the lesson template (`.github/PULL_REQUEST_TEMPLATE/lesson.md`; title "Lesson: ...", branch `lesson/...`). It states the rule, the evidence (what went wrong, when, how often: at least twice, or once with real harm), why it's general (the cause, not the app), the one file it belongs in, and the check that could enforce it instead. It ends with the date the app's human approved sharing it. The lesson check (`.github/workflows/lesson-check.yml`) fails a PR with an empty section or no approval line.
+   **Never share anything particular to the app.** That means no app or company names, people, customers, data, screenshots, code, file paths, URLs, account or device names, keys, or numbers that identify it. Describe the situation in general terms ("an iOS app with a server"). The lesson check also fails on emails, personal paths, keys and outside links. A lesson that can't be told without app details stays in the app.
+3. **At the playbook:** a steward (the playbook project's chief of staff) reviews new lesson PRs every morning, with a different model from the one that wrote them. It asks five questions: is the evidence real? Is it general? Does anything particular to an app remain? Does it contradict or duplicate a rule? Could a check do it instead? It also checks the wording against PRINCIPLES.md and "the human". The human then decides each PR with one tap: merge, change, or decline. A decline is recorded with its reason, so the same lesson isn't proposed again.
+4. **Back to every app:** the plugin installs from `main`, so every app gets a merged change at its next session. Each app's night docs check (ci/README.md) flags app docs that now contradict the playbook, and the next retro cleans them up.
+
+A playbook that only grows gets ignored. Each month the steward proposes rules to delete: rules no app has needed, and rules a check now enforces.
 
 ## Skills
 
