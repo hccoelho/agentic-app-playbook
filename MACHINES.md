@@ -6,7 +6,7 @@ Two places, joined by GitHub. Work moves between them only as commits, PRs and f
 
 ## The baseline
 
-- **The cloud does the thinking and everything that runs on Linux.** That means planning, specs, the board, the retro, backend and web code with their tests, code review, scheduled checks, the heartbeat and incident triage. It runs while the human's computer is off. A Claude project is the home for this: one coordinator, a thread per piece of work, and shared memory and files.
+- **The cloud does the thinking and everything that runs on Linux.** That means planning, specs, the board, the retro, backend and web code with their tests, code review, scheduled checks and incident triage. It runs while the human's computer is off. A Claude project is the home for this: one coordinator, a thread per piece of work, and shared memory and files.
 - **The human's Mac does two things only:**
   1. **Apple's tools:** building the iOS app, the simulator (screenshots, videos, tap-throughs, the night's UI checks), performance capture, and signing. They only run on macOS.
   2. **Anything signed in as the human:** their apps, browser sessions, keychain, Apple ID and personal accounts. By default, the human's credentials never go to the cloud.

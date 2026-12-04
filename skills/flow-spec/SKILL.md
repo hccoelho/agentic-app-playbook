@@ -50,11 +50,14 @@ Give the flow's data the same weight as its screens. For what the flow stores or
 
 - **Volume:** rows and bytes per person per day.
 - **Storage:** at 100 and at 10,000 people.
-- **Cost:** per month at those sizes, for every paid service it touches.
+- **Egress:** database reads per request and per job, in bytes; plans bill for it and it grows with every screen that polls.
+- **Cost:** per month at those sizes, on the current plan of every paid service it touches.
 - **Duplication:** whether the same data is already stored elsewhere (another table, the device and the server); say which copy wins.
 - **Retention:** how long it is kept. Human's call, and it must match the privacy text.
 
 Every number is a bet, like the logic's; the build reports what it measured. A flow that stores nothing says so in one line.
+
+The table stays true after approval: any later change to what is stored, how, for how long, or which job or request writes or reads it updates the table in the same PR, before and after, measured where possible. The flows' tables together are the app's data map (Wattful keeps one `docs/backend/DATA-MAP.md`; either way, one place).
 
 ## Step 6: Approval
 
@@ -78,9 +81,9 @@ Logic
 - Morning notification only when readiness changed since yesterday. Human's call.
 
 Data
-| What | Per person per day | At 100 / 10k people | Cost a month | Kept |
-|---|---|---|---|---|
-| HRV samples (on device, not sent) | ~300 rows, 20 KB (bet) | n/a | 0 | 90 days, human's call |
+| What | Per person per day | At 100 / 10k people | Egress | Cost a month | Kept |
+|---|---|---|---|---|---|
+| HRV samples (on device, not sent) | ~300 rows, 20 KB (bet) | n/a | none | 0 | 90 days, human's call |
 
 | State id | What it shows |
 |---|---|

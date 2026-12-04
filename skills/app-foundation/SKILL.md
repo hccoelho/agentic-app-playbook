@@ -28,7 +28,7 @@ Save the answers as the human's stack profile (personal config, and a pointer in
 
 Any paid service, or usage beyond an agreed limit, is the human's call. State the expected monthly cost beside it, at the data volume INTENT.md's bets imply, and the tier that volume needs.
 
-**Environments.** Decide, from the bets, where tests and TestFlight builds get their data: a separate test project (the default), or production's database. Write in ARCHITECTURE.md which server each kind of build talks to; every TestFlight build names its server. If test and production share a database, add the compatibility rule: `main` must read whatever a pre-release build writes, proven by a test that runs `main`'s reader on the newer data.
+**Environments.** Decide, from the bets, where tests and TestFlight builds get their data: a separate test project (the default), or production's database. Write in ARCHITECTURE.md which server each kind of build talks to; every TestFlight build names its server. If test and production share a database, add the compatibility rule: `main` must read whatever a pre-release build writes, proven by a test that runs `main`'s reader on the newer data. Also list in `docs/DEV-FLOW.md` what the test server never does, decided in code by the environment rather than by a setting: scheduled jobs, pushes, migrations, operator routes, writes to shared caches. Anything a test build writes changes real accounts at once (Wattful: `docs/DEV-FLOW.md`, "What the Preview never does").
 
 ## Step 2: The human's checklist
 
@@ -38,7 +38,7 @@ Give the human one list of what only they can do, each with a link to where it's
 - The app record in App Store Connect, and an internal TestFlight group.
 - An App Store Connect API key for uploads, stored in the build machine's keychain or CI secrets, never in the repo, a PR, a log or a chat.
 - Accounts and keys for each paid or third-party service in the profile (Supabase project, Vercel project, Sentry project, the AI provider), each in the secret store the profile names.
-- Branch protection on `main` (required checks, no force push). Required, not optional: it is the only gate for cloud sessions and project threads, which don't run local hooks.
+- Branch protection on `main` (required checks, no force push). Required, not optional: it is the only gate for cloud sessions and project threads, which don't run local hooks. A private repo needs a paid GitHub plan for it (guards/README.md).
 
 Work on everything else while the human does this; nothing below waits for it except the first upload.
 
@@ -80,10 +80,10 @@ Seed it with one approved way to do each of these, chosen from INTENT.md's bets 
 - **Hooks:** the plugin's SessionStart hook loads FLOW.md at every start, resume and compaction in any repo with a `.flow-guard.json` (`hooks/hooks.json`), so the app commits no copy. The app adds one PostToolUse hook in `.claude/settings.json` that runs the formatter and linter on each edited file, so the night isn't spent on trivia. Cloud sessions and project threads don't run repo hooks: there, branch protection is the gate.
 - **Guards:** commit `.flow-guard.json` (guards/README.md) with this app's paths. The human installs or updates the hook itself; agents never do.
 - **CI:** the iOS build and unit tests on the Mac runner; for the server, `tsc`, `prettier --check` and tests (ENGINEERING.md); the secret scan (ci/README.md). All blocking.
-- **States:** a launch argument and a deep link that open any screen state by its id (for example `-state today.offline`, `<app>://state/today.offline`), with fixtures for the data it needs. Every state in PROTOTYPE.md must be reachable this way; the verify-app skill builds its feature map on it.
+- **States:** a launch argument and a deep link that open any screen state by its id (for example `-state today.offline`, `<app>://state/today.offline`), with fixtures for the data it needs. Once there is a server, the server writes those fixtures: a test runs its real code on seeded situations and saves each response to `packages/contracts/`, and the app's debug states read them, so app fixtures and server can't drift (Wattful: `contracts/home-situations`). Every state in PROTOTYPE.md must be reachable this way; the verify-app skill builds its feature map on it.
 - **Insights:** the golden metrics' events and sources (skills/release-and-operate, "Insights"), and the private dashboard that shows them week over week with the board's status, in `apps/dashboard/` behind the human's sign-in.
-- **Budgets:** copy the default budgets (skills/night-check) into `docs/DEV-FLOW.md` and measure the empty app once, so every later change is compared with a baseline.
-- **The night's heartbeat:** create the empty `night-status` branch and the 7 AM cloud check that reads it (night/README.md, "Heartbeat").
+- **Budgets:** copy the default budgets (skills/night-check, "Budgets") into `docs/DEV-FLOW.md` and measure the empty app once, so every later change is compared with a baseline. Set the size budget from that baseline, below the default when the app allows.
+- **The night's result:** create the empty `night-status` branch and the 7 AM morning debrief task that reads it (night/README.md, "The night's result").
 - **Secrets list:** start the list of keys and tokens with their expiry in `docs/DEV-FLOW.md` (skills/release-and-operate, "Backups, restore and keys"); once there's a server, turn on backups and rehearse one restore.
 - **From the first commit** (ENGINEERING.md): the demo mode, the design system folder with its first components, logging, crash reporting and MetricKit, and product events.
 

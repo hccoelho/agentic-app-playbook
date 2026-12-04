@@ -28,7 +28,7 @@ A reply is public and in the human's name (PRINCIPLES.md, Escalation), so it rea
 - **Private stays private:** no account details, no diagnostics in public; point to the support inbox instead.
 - **Closes the loop:** when a fix ships for something a review reported, draft an update to that reply ("Fixed in 1.4, thanks for flagging it").
 
-The human approves replies in one batch in the morning summary, one tap each, editing any they want; approved replies are posted through the API. Every review is also a feedback item: it is clustered with the rest, and a theme in reviews (three or more on the same issue in a week, or any review about privacy, data loss or money) goes to the top of the digest and the board.
+The human approves replies in one batch in the morning debrief, one tap each, editing any they want; approved replies are posted through the API. Every review is also a feedback item: it is clustered with the rest, and a theme in reviews (three or more on the same issue in a week, or any review about privacy, data loss or money) goes to the top of the digest and the board.
 
 ## Rules
 - Missing a day is fine; silently dropping an item is not. Every item is either in a cluster or explicitly ignored with a reason.

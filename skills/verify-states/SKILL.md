@@ -25,6 +25,8 @@ Run the app's validate command (`.flow-guard.json`'s `validate_command`, for exa
 
 **Staleness is automatic.** A state goes stale when a file behind it changes after its verified commit: its screen folder (`apps/ios/Features/<screen>/`), the shared files and server code its flow lists, or its fixtures. A stale state counts as unverified, and the release guard refuses a release with a reachable stale state (guards/README.md, gate A). Never clear staleness by hand.
 
+One way to build the validate command: per state id, the source globs that can affect it; an append-only ledger with one entry per capture or look; a capture records `looked: false`, and only a comparison against the spec records `looked: true` with its commit; a state is stale when it has no look or a source changed since that commit. The Verified column is written from the ledger (Wattful: `validate.py` and `record.json`).
+
 ## Step 2: Capture and compare
 
 For each state on the list:
@@ -41,7 +43,7 @@ A state with no artboard can't be verified against one, so never skip it and nev
 - Draw the missing screen or variant on the canvas, in the direction at the top of PROTOTYPE.md, using the design system's components, to the same standard as the approved screens. Name the artboard by its state id and mark it "Drawn by agent, not approved".
 - Verify the build against it as usual. The state counts as verified for the night, and its row in PROTOTYPE.md says the design is the agent's.
 - If the standard can't be reached (the data doesn't exist, the layout can't hold the content, or the state needs a product decision), draw the best version, flag it, and treat it as a held item if it touches product behaviour (skills/night-check).
-- List every agent-drawn design in the morning summary; the human approves or corrects it on the canvas like any other.
+- List every agent-drawn design in the morning debrief; the human approves or corrects it on the canvas like any other.
 
 ## The tick on the canvas
 
@@ -50,7 +52,7 @@ Every artboard carries a status note the human sees where they look, updated by 
 ## Step 3: Logic and bets
 
 - For each logic line that changed, run its test, break the rule on purpose, see the test fail, restore. Record the break in the PR (one line: what was broken, which test failed).
-- For each bet the build measured ("hourly, bet: measure battery"), write the measured value next to it in PROTOTYPE.md with the date. A measurement that misses the bet by a lot, or touches a line marked human's call, goes to the human in the morning summary; it is not changed silently.
+- For each bet the build measured ("hourly, bet: measure battery"), write the measured value next to it in PROTOTYPE.md with the date. A measurement that misses the bet by a lot, or touches a line marked human's call, goes to the human in the morning debrief; it is not changed silently.
 
 ## Step 4: The human's real account
 
@@ -75,7 +77,7 @@ This table stays the one registry of state ids: the launch argument, the validat
 
 ## Per flow, not per change
 
-The day stays fast because nothing above runs by day (FLOW.md). At night, check per flow: a flow whose states are all verified is done until its code changes again. Report it in the morning summary as one line per flow: verified, stale states left, or held.
+The day stays fast because nothing above runs by day (FLOW.md). At night, check per flow: a flow whose states are all verified is done until its code changes again. Report it in the morning debrief as one line per flow: verified, stale states left, or held.
 
 ## Red flags
 

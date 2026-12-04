@@ -28,7 +28,7 @@ How one person builds and runs mobile apps with autonomous AI agents doing most 
 | [skills/](skills/README.md) | Claude Code skills for each phase: understand, sketch, flow spec, foundation, verify states, night check, release and operate, chief of staff, and more. |
 | [agents/](agents/), [hooks/](hooks/hooks.json) | Subagent definitions (builder, night checker, design judge, reviewer, experts, product analyst) and the hooks that hold them to the flow. |
 | [guards/](guards/README.md) | The release guard: a hook that refuses merges and releases the human hasn't signed off. |
-| [night/](night/README.md) | The unattended night run on a Mac: launcher, schedule, heartbeat. |
+| [night/](night/README.md) | The unattended night run on a Mac: launcher, schedule, and the result it writes for the morning debrief. |
 | [ci/](ci/README.md), [checklists/](checklists/) | Automated checks each app adopts; launch and feedback-loop checklists. |
 | [examples/](examples/) | An example personal config to copy and fill in. |
 
@@ -41,6 +41,8 @@ In Claude Code, run:
 ```
 
 This installs every skill in `skills/` as one plugin, so app repos don't need their own copies. The plugin has no version number on purpose: each update takes the latest commit here. To update, run `/plugin marketplace update agentic-app-playbook`, or turn on auto-update for it in `/plugin`. It needs Claude Code 2.1.275 or later. On older versions, run `/plugin marketplace add hccoelho/agentic-app-playbook` first, then `/plugin install agentic-app-playbook@agentic-app-playbook`.
+
+The plugin's SessionStart hook prints FLOW.md. Remove any older SessionStart hook of your own that prints FLOW.md or a skill from another clone, or two versions load at every start.
 
 ## How to use it
 

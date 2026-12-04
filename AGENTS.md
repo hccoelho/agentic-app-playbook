@@ -34,7 +34,7 @@ The same expert personas look at work twice: before it is built, and at night. E
 
 **The jam** is one short exchange, not a meeting: the builder states its plan in a few lines, the persona answers in at most ten (right approach? what would you do differently? what breaks? one question to answer first). The builder decides and notes the answer in the PR; a disagreement it can't settle goes to the chief of staff. Skip the jam for small changes inside an existing pattern: it costs tokens, and the retro checks whether jams catch anything.
 
-Builder, night checker, design judge and reviewer ship as the plugin's subagents in `agents/`, each with its model fixed; the plugin's hooks (`hooks/hooks.json`) refuse to let the builder or the night checker stop without their evidence.
+Builder, night checker, design judge and reviewer ship as the plugin's subagents in `agents/`, each with its model fixed; the plugin's hooks (`hooks/hooks.json`) refuse to let the builder or the night checker stop without their evidence. Those hooks match only the plugin's subagents: a builder started as its own attached session is not held by them, so the chief of staff checks its evidence before relaying it.
 
 The human approves final art and every decision listed under Escalation in PRINCIPLES.md.
 
@@ -51,10 +51,12 @@ The human approves final art and every decision listed under Escalation in PRINC
 - Report a job as **running** only with proof: a PID and a log that is non-empty or growing, checked about a minute after launch.
 - Without that proof, say **"launched, not yet confirmed"**.
 
-## Throwaway checkouts
+## Throwaway checkouts and simulators
 
 - Use a fresh checkout or worktree of the app repo per task, and delete it when the task is done. Read this playbook in place; check it out only when the task is to change the playbook.
 - Never touch another agent's directories, simulators, keychains, or branches.
+- One agent per simulator at a time. The human's attached simulator has one driver, the current builder; others wait or use their own.
+- On a real account, read the screen before every tap, and never tap a destructive control (disconnect, delete, sign out) the task did not ask for. Incident, Wattful, Dec 4 2026: three agents shared one simulator and one tapped "Disconnect Tesla" on the human's account; history was kept.
 
 ## Proof requirements
 
@@ -68,7 +70,7 @@ Never claim work is done without evidence the human can check:
 
 Agents drift when they read a stale or second copy of a rule, or lose the rule as the conversation grows (journal 2026-11-12). Four defences:
 
-- **One source, no copies.** The playbook reaches app repos only as the `agentic-app-playbook` plugin. An app's CLAUDE.md and AGENTS.md hold a pointer and the app's own values, never a restated rule. Memory holds decisions and pointers, never a copy of a rule; when a rule changes, the memory that mentions it is rewritten, not appended to.
+- **One source, no copies.** The playbook reaches app repos only as the `agentic-app-playbook` plugin. An app's CLAUDE.md and AGENTS.md hold a pointer and the app's own values, never a restated rule. Memory holds decisions and pointers, never a copy of a rule; when a rule changes, the memory that mentions it is rewritten, not appended to. The one exception is `.github/pull_request_template.md`: GitHub reads it only from the app repo, so the app commits an exact copy and the docs check compares it with the playbook's instead of flagging it.
 - **Re-read at the moments drift starts.** A SessionStart hook loads FLOW.md and the app's open decisions at every start, resume and after every context compaction (skills/app-foundation).
 - **Enforce, don't remind.** A rule broken twice becomes a guard or a check (skills/correct, guards/).
 - **Check the docs every night.** The night check's static layer includes a docs check (ci/README.md): links and referenced files resolve, no copies of playbook files, PROTOTYPE.md's ids match the app's, and an agent reads CLAUDE.md, AGENTS.md and memory against FLOW.md and lists any contradiction for the morning retro.

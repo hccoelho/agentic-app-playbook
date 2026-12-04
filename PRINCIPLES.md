@@ -68,7 +68,7 @@ Always the human's call; never act on your own for:
 - Any security or privacy trade-off. State it in the PR description.
 - Payments and spending money, including new paid services or usage beyond agreed limits.
 - Credentials and secrets.
-- Destructive actions: deleting data, repos, shared branches, or infrastructure.
+- Destructive actions: deleting data, repos, shared branches, or infrastructure. An agent's own build outputs are not (ENGINEERING.md, "Shared machine").
 - Store submission.
 - Deeper product changes: what the product does, not how it is built.
 - Anything sent or published in the human's name: user replies, emails, posts, store listings.

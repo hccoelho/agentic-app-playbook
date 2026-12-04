@@ -29,7 +29,7 @@ The bar is high from night one: by day the bar is low on purpose, so `main` only
 
 ## The time limit
 
-The night must finish by about 6 AM human time, on one Mac. Run the cheapest layers first and stop a branch of work at its first blocking failure (static, then logic, then the rest). Whatever isn't checked by then is held, not released unchecked, and the morning summary says what ran out of time. Two nights in a row out of time means the gate is too big for the machine: bring the human a proposal to cut or move a layer.
+The night must finish by about 6 AM human time, on one Mac. Run the cheapest layers first and stop a branch of work at its first blocking failure (static, then logic, then the rest). Whatever isn't checked by then is held, not released unchecked, and the morning debrief says what ran out of time. Two nights in a row out of time means the gate is too big for the machine: bring the human a proposal to cut or move a layer.
 
 ## Regression: wider than the change, and a smoke run every night
 
@@ -51,7 +51,7 @@ Every app keeps its budgets in `docs/DEV-FLOW.md`, set at foundation from these 
 
 | Budget | Default | Why |
 |---|---|---|
-| Download size | under 50 MB, never near 200 MB | Above 200 MB the App Store asks before downloading on cellular |
+| Download size | as small as it can be; at most 50 MB | Above 200 MB the App Store asks before downloading on cellular, so the budget sits well under it |
 | Install size | under 150 MB | People delete the biggest apps first |
 | Cold launch to first useful frame | under 400 ms | Apple's guidance for launch; the first screen shows cached content (PRINCIPLES.md 5) |
 | Warm launch and resume | under 200 ms | Coming back must feel instant |
@@ -59,7 +59,9 @@ Every app keeps its budgets in `docs/DEV-FLOW.md`, set at foundation from these 
 | Memory | no growth across a smoke run; no memory warnings | Leaks show up as crashes days later |
 | Hangs | none over 250 ms on the main thread | MetricKit reports them from real devices too |
 
-Layer 9 blocks past a budget; a growth of more than 10% in one night is a warning that goes in the morning summary. Ways to stay under: asset catalogues and app thinning, on-demand resources or background assets for large media, no unused dependencies (ENGINEERING.md), work moved off the launch path, and launch measured after every dependency added.
+Layer 9 blocks past a budget; a growth of more than 10% in one night is a warning that goes in the morning debrief.
+
+**Size is reviewed, never accepted as it is** (human, 2026-12-04). A budget is a ceiling, not a target. Every night layer 9 lists the biggest parts of the download and asks what can be deleted (unused assets, code, fonts, dependencies, images larger than shown), and each new asset or dependency states its size and why it can't be smaller. Ways to get smaller: asset catalogues and app thinning, on-demand resources or background assets for large media, no unused dependencies (ENGINEERING.md), work moved off the launch path, and launch measured after every dependency added.
 
 ## Reviewers
 
@@ -72,6 +74,8 @@ The reviewer is always a different model from the one that built the change, and
 The independent review is joined by the persona for each area the diff touches: ios-expert, backend-expert, data-expert (AGENTS.md, "Personas").
 
 When the change touches money, alerts, sign-in or data, add a second review by the most capable Claude model that did not build it. Record each reviewer's model and cost in the night report.
+
+Layer 8's security, privacy and compliance reviews each start from a prompt kept in the app repo (`docs/review/<area>.md`): what the app is, the house rules not to flag, and the order to read the callers and tables around every changed line, not the diff alone (Wattful: `docs/review/security.md`, `privacy.md`, `compliance.md`).
 
 The roles run as the plugin's subagents (`agents/`): builder, night checker, design judge and reviewer each have a fixed model, so "never the builder's model" is configuration, not a promise. Codex can't be a Claude Code subagent; the reviewer calls its CLI. In headless runs Fable is billed to usage credits without asking, so the night has a spending cap (night/README.md) and the retro reports reviewer cost.
 
@@ -94,7 +98,7 @@ Every finding from every layer gets one of three outcomes. When unsure between t
 | Outcome | When | What you do |
 |---|---|---|
 | **Fix** | The build is wrong against the approved spec, the agreed plan or ENGINEERING.md | Fix it tonight, with the check that caught it passing after. If a fix fails twice, hold the item. |
-| **Decide and note** | A small call the spec didn't cover, reversible, inside the agreed plan, touching one flow | Make the call (prefer the reversible, smaller option), record it in the decision log with how to undo it, list it in the morning summary. |
+| **Decide and note** | A small call the spec didn't cover, reversible, inside the agreed plan, touching one flow | Make the call (prefer the reversible, smaller option), record it in the decision log with how to undo it, list it in the morning debrief. |
 | **Hold** | It touches product behaviour, security, privacy, compliance, money, data or credentials (PRINCIPLES.md, Escalation); or its blast radius goes beyond the flow (shared components, migrations, more than one flow, server behaviour other apps use); or you cannot reason out how to validate it | Keep that item out of the release, release the rest, and bring it to the human in the morning with options and a recommendation. |
 
 Use skills/blast-radius to decide the reach of anything you don't fully trust.
@@ -103,10 +107,10 @@ Use skills/blast-radius to decide the reach of anything you don't fully trust.
 
 Write one night report per run, in the app repo at `docs/nights/<YYYY-MM-DD>.md`:
 
-- The gate table with each layer's result, the commands or CI run behind it, and links to the evidence.
+- The gate table with each layer's result, the commands or CI run behind it, and links to the evidence. The machine record of each run is **green** (every step ran here and passed), **partial** (a step was skipped and none failed; the report links the earlier proof of each skipped step) or **red**, and a rerun adds a record, never overwrites one (Wattful: `overnight.py`).
 - Fixed, decided and held items, one line each.
 - How long each layer took, and anything that ran out of time, for the morning retro (skills/chief-of-staff, "The retro").
-- The morning summary for the human: five lines, what shipped, what was held and why, and the one decision they need to make first. With more than about three held items, rank them and ask only the top one; the rest wait their turn on the board.
+- What the morning debrief needs (skills/chief-of-staff, "The morning debrief"): what shipped, what was held and why, the trade-offs decided, and what needs the human's yes, ranked. Held items past the top one wait their turn on the board.
 
 The release guard (guards/README.md, gate A) already refuses a release with failing checks or a stale state. Every layer that CI runs is a required check on the release PR, so it is in that list.
 
