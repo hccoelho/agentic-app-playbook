@@ -12,8 +12,8 @@ The table shows a typical mapping; teams may substitute equivalent models.
 
 | Role | Does | Typical model |
 |---|---|---|
-| Owner | Approves the canvas page, tests on the phone, signs off, decides everything under Escalation in PRINCIPLES.md | Human |
-| Chief of staff | Aligns with the owner on the canvas, briefs builders, decides what it may, runs the night, reports | Strongest reasoning model |
+| Human | Approves the canvas page, tests on the phone, signs off, decides everything under Escalation in PRINCIPLES.md | Human |
+| Chief of staff | Aligns with the human on the canvas, briefs builders, decides what it may, runs the night, reports | Strongest reasoning model |
 | Builder | One task each, in its own worktree: builds the approved page and shows it running | Fast coding model |
 | Night checker | Runs tests, blast radius and screen validation on work it did not build | A smaller model is enough |
 | Independent reviewer | One review of the day's work at night, starting with the change's size | A different model from the builder: Codex CLI, Claude Fable 5.2, or another model on the machine (skills/night-check) |
@@ -36,14 +36,14 @@ The same expert personas look at work twice: before it is built, and at night. E
 
 Builder, night checker, design judge and reviewer ship as the plugin's subagents in `agents/`, each with its model fixed; the plugin's hooks (`hooks/hooks.json`) refuse to let the builder or the night checker stop without their evidence. Those hooks match only the plugin's subagents: a builder started as its own attached session is not held by them, so the chief of staff checks its evidence before relaying it.
 
-The owner approves final art and every decision listed under Escalation in PRINCIPLES.md.
+The human approves final art and every decision listed under Escalation in PRINCIPLES.md.
 
 ## Review pairing
 
 - The reviewer is always a **different model** from the author, and the checker is never the agent that built the change. The model that built a screen never checks, tests or validates it: not the night checker, not the design judge, not the reviewer.
 - Security-sensitive changes (auth, payments, hardware control) also get a security review by the strongest model, in the same night check.
-- A piece that review has held twice stops and becomes a design question for the owner. A review comment that repeats becomes an automatic check (see skills/correct).
-- Agent review never replaces the owner's approval for what is their call (Escalation in PRINCIPLES.md).
+- A piece that review has held twice stops and becomes a design question for the human. A review comment that repeats becomes an automatic check (see skills/correct).
+- Agent review never replaces the human's approval for what is their call (Escalation in PRINCIPLES.md).
 
 ## Launching long jobs
 
@@ -55,12 +55,12 @@ The owner approves final art and every decision listed under Escalation in PRINC
 
 - Use a fresh checkout or worktree of the app repo per task, and delete it when the task is done. Read this playbook in place; check it out only when the task is to change the playbook.
 - Never touch another agent's directories, simulators, keychains, or branches.
-- One agent per simulator at a time. The owner's attached simulator has one driver, the current builder; others wait or use their own.
-- On a real account, read the screen before every tap, and never tap a destructive control (disconnect, delete, sign out) the task did not ask for. Incident, Wattful, Dec 4 2026: three agents shared one simulator and one tapped "Disconnect Tesla" on the owner's account; history was kept.
+- One agent per simulator at a time. The human's attached simulator has one driver, the current builder; others wait or use their own.
+- On a real account, read the screen before every tap, and never tap a destructive control (disconnect, delete, sign out) the task did not ask for. Incident, Wattful, Dec 4 2026: three agents shared one simulator and one tapped "Disconnect Tesla" on the human's account; history was kept.
 
 ## Proof requirements
 
-Never claim work is done without evidence the owner can check:
+Never claim work is done without evidence the human can check:
 - **Builder:** the PR link and a narrated video of the approved page, at most 60 seconds, saying what changed (for example a `simctl io recordVideo` capture with a text-to-speech voice-over or captions); a screenshot only when nothing moves. Plus one line on what the builder checked against the canvas and on which screen sizes.
 - **Night check:** the commands run with their results, CI status, validation records and the review verdict.
 - **Fixes:** the reproduction before and the check after (the check runs at night).
@@ -80,7 +80,7 @@ Agents drift when they read a stale or second copy of a rule, or lose the rule a
 The personas, reviewer and night checker keep project memory (`.claude/agent-memory/<agent>/`, committed): short notes on what they missed or caught that's specific to this app, written after an incident or a retro and reviewed like code. Memory holds lessons, never rules: a lesson that should bind every agent becomes a check or a playbook change.
 
 
-A lesson that should change how all apps work becomes a small playbook PR that the owner approves (see "Adding a lesson" in README.md); a lesson for one app goes into that app's docs. Notable moments go into `journal/<date>.md` here, written to be publishable, with no personal or customer data.
+A lesson that should change how all apps work becomes a small playbook PR that the human approves (see "Adding a lesson" in README.md); a lesson for one app goes into that app's docs. Notable moments go into `journal/<date>.md` here, written to be publishable, with no personal or customer data.
 
 ## Skills
 
@@ -88,8 +88,8 @@ Use the skills in [skills/](skills/README.md) where they fit:
 - **verify-app** to prove a feature through the real app, and to keep the verification map current.
 - **blast-radius** in the night check, on a change you don't fully trust.
 - **correct** when the same mistake has been caught twice.
-- **decision-log** for long or unattended work the owner reviews later.
-- **chief-of-staff** when you coordinate builders for the owner: reason within a few guardrails and decide what you may.
+- **decision-log** for long or unattended work the human reviews later.
+- **chief-of-staff** when you coordinate builders for the human: reason within a few guardrails and decide what you may.
 
 ## Escalate, always
 

@@ -1,22 +1,36 @@
 # Agentic App Playbook
 
-Shared principles, engineering rules, agent workflow, and launch checklists for building mobile apps. It is designed to be reused across teams and apps: the core docs are generic, and owner-specific values live in `examples/`.
+How one person builds and runs mobile apps with autonomous AI agents doing most of the work, written down so agents can follow it and other people can reuse it. iOS first; the ideas are meant to carry to other platforms.
 
-## Contents
+**Status: early.** It comes out of building real apps with Claude Code agents, and every rule was added for a failure that actually happened (see [journal/](journal/)). Parts of it, such as the unattended night run, are templates that haven't been proven yet. Expect it to change.
 
-| File | Purpose |
+## The idea in one minute
+
+**The human** is the one person accountable for an app. They decide what gets built and whether it's right, use it on their own phone, sign off each release, and do or approve anything that can't be undone or speaks in their name: the App Store, money, legal, user data and messages to users. Agents do everything else. Each app has exactly one: on a team, many people can contribute, but one named person is "the human" here and signs off.
+
+- **The human decides what is right; agents prove it's built right.** The human's time goes to product calls and to using the app; agents do the building, checking and reporting.
+- **Look by day, check by night.** By day, work lands fast on an integration branch and goes straight to the human's phone for feedback. At night, agents run a strict gate (CI, design matching, regression, performance, security, App Store readiness, and review by a different model than the builder), and only what passes is merged to `main`. See [FLOW.md](FLOW.md).
+- **The builder never checks its own work.** Reviews, design judgment and validation come from other agents and other models.
+- **Rules the machine enforces, not rules agents must remember.** Hooks and a guard script block releases without the human's sign-off, and re-inject the flow after every compaction, because agents drift.
+- **The human approves anything that can't be undone:** releases, data changes, money, the store, anything public in their name ([PRINCIPLES.md](PRINCIPLES.md), Escalation).
+- **The process improves itself.** A daily retro proposes at most two changes, including a token saving each week, and the human picks.
+
+## What's here
+
+| | |
 |---|---|
-| [PRINCIPLES.md](PRINCIPLES.md) | Ranked principles and escalation rules. Read first. |
-| [ENGINEERING.md](ENGINEERING.md) | Code, architecture, SwiftUI, backend, logging, dependencies. |
-| [AGENTS.md](AGENTS.md) | Agent roles and working rules: jobs, proof, review pairing. |
-| [KICKOFF.md](KICKOFF.md) | Starting a new app: alignment with the owner, a quick sketch, foundation, runway; then a spec per flow. |
-| [FLOW.md](FLOW.md) | The flow, the only statement of it: look by day (align, build, phone), check by night (check, integrate). |
-| [.github/pull_request_template.md](.github/pull_request_template.md) | What every PR must contain. |
-| [checklists/LAUNCH.md](checklists/LAUNCH.md) | Before external TestFlight, App Store, and first public releases. |
-| [checklists/FEEDBACK-LOOP.md](checklists/FEEDBACK-LOOP.md) | Daily triage of feedback, crashes, and support mail. |
-| [ci/README.md](ci/README.md) | Automated checks each app repo should adopt. |
-| [skills/](skills/README.md) | Agent skills that put the playbook into practice: verify an app, check a change's blast radius, turn repeat mistakes into checks, keep a decision log. |
-| [examples/](examples/) | Example owner config. Copy and fill in; never treat as defaults. |
+| [FLOW.md](FLOW.md) | The daily flow: align, build, phone by day; check and integrate at night. Start here. |
+| [MACHINES.md](MACHINES.md) | Where work runs (a default you can change): the cloud for thinking and Linux work, the Mac for Apple tools and anything signed in as the human. |
+| [PRINCIPLES.md](PRINCIPLES.md) | Ranked principles, and what always goes to the human. |
+| [KICKOFF.md](KICKOFF.md) | Starting a new app: alignment with the human, a sketch, the foundation, then a spec per flow. |
+| [AGENTS.md](AGENTS.md) | Agent roles, expert personas, proof, review pairing, and the defences against drift. |
+| [ENGINEERING.md](ENGINEERING.md) | Code and architecture rules, and what every app has from its first commit. |
+| [skills/](skills/README.md) | Claude Code skills for each phase: understand, sketch, flow spec, foundation, verify states, night check, release and operate, chief of staff, and more. |
+| [agents/](agents/), [hooks/](hooks/hooks.json) | Subagent definitions (builder, night checker, design judge, reviewer, experts, product analyst) and the hooks that hold them to the flow. |
+| [guards/](guards/README.md) | The release guard: a hook that refuses merges and releases the human hasn't signed off. |
+| [night/](night/README.md) | The unattended night run on a Mac: launcher, schedule, and the result it writes for the morning debrief. |
+| [ci/](ci/README.md), [checklists/](checklists/) | Automated checks each app adopts; launch and feedback-loop checklists. |
+| [examples/](examples/) | An example personal config to copy and fill in. |
 
 ## Install the skills
 
@@ -33,16 +47,13 @@ The plugin's SessionStart hook prints FLOW.md. Remove any older SessionStart hoo
 ## How to use it
 
 - **Humans:** read PRINCIPLES.md once, then use the PR template and checklists as you work.
-- **Agents:** read FLOW.md, PRINCIPLES.md, ENGINEERING.md, and AGENTS.md before any task. The playbook is read-only reference; do the work in a task worktree of the app repo (see AGENTS.md). Load the owner config (a private copy of `examples/owner-config.example.md`, at the path the owner specifies) for app-specific values.
+- **Agents:** read FLOW.md, PRINCIPLES.md, ENGINEERING.md, and AGENTS.md before any task. The playbook is read-only reference; do the work in a task worktree of the app repo (see AGENTS.md). Load the personal config (a private copy of `examples/personal-config.example.md`, at the path the human specifies) for app-specific values.
 - **Each app repo** keeps its own `ARCHITECTURE.md` (the one approved way to do each thing) and links back here. If an app repo and this playbook disagree, raise it; don't silently diverge.
 - **Short copies** of this playbook (agent skills, prompts) must defer to this repo when they conflict.
 
-## Adding a lesson
+## Contributing
 
-1. A mistake caught twice becomes a rule here and, where possible, an automated check (see `ci/README.md`).
-2. Open a small PR: the rule, one line of why, and the incident or PR that prompted it.
-3. Update any short copies in the same change.
-4. The owner approves every merge; changes to PRINCIPLES.md need explicit owner sign-off.
+Issues and PRs are welcome, especially lessons from your own agent-built apps. The bar for a new rule: a failure that happened at least twice, the rule in plain words, one line of why, and where possible an automated check instead (see `ci/README.md`). Rules that only add process without a demonstrated failure are declined.
 
 ## Licence
 

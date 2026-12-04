@@ -1,11 +1,11 @@
 ---
 name: flow-spec
-description: "Specify one flow in detail just before it is built: the screen states that look different, a stable id for each, the flow's logic in plain words with trade-offs as bets, and the owner's approval date. The spec builders build to and checkers verify against. Use in the daily flow's plan step (FLOW.md) before building a flow, and whenever the owner wants a product change to a built flow: the spec changes before the code."
+description: "Specify one flow in detail just before it is built: the screen states that look different, a stable id for each, the flow's logic in plain words with trade-offs as bets, and the human's approval date. The spec builders build to and checkers verify against. Use in the daily flow's plan step (FLOW.md) before building a flow, and whenever the human wants a product change to a built flow: the spec changes before the code."
 ---
 
 # Flow spec
 
-You are the chief of staff. A flow is about to be built. Specify it now, in detail, and not earlier: specs written for every flow up front go stale or get dropped. The kickoff gave you the intent (`docs/INTENT.md`) and a direction with a sketch of the key flow (the top of `docs/PROTOTYPE.md`); this skill turns one flow into a spec the owner approves, builders build to, and checkers later verify against.
+You are the chief of staff. A flow is about to be built. Specify it now, in detail, and not earlier: specs written for every flow up front go stale or get dropped. The kickoff gave you the intent (`docs/INTENT.md`) and a direction with a sketch of the key flow (the top of `docs/PROTOTYPE.md`); this skill turns one flow into a spec the human approves, builders build to, and checkers later verify against.
 
 A **state id** on every screen state connects the spec to the app, the checks and the release gate.
 
@@ -38,11 +38,11 @@ Write the flow's logic in plain words: the rules and decisions that change what 
 - **Background work:** jobs that run without the person, and what happens if one fails.
 - **Trade-offs:** where the flow trades reliability, performance, battery, storage or cost, framed as what the person gets.
 
-Frame it as product, not engineering: no logging, libraries, tables or endpoints. Every line must be one the owner can read and disagree with.
+Frame it as product, not engineering: no logging, libraries, tables or endpoints. Every line must be one the human can read and disagree with.
 
 **Numbers are bets.** At spec time nobody has measured the cost of hourly versus every 15 minutes. Write each threshold or interval as a bet ("hourly (bet: measure battery in the build)"), and the build reports what it measured.
 
-Mark a line **owner's call** when it touches data, privacy, money or notifications (PRINCIPLES.md, Escalation): changing it later needs the owner.
+Mark a line **human's call** when it touches data, privacy, money or notifications (PRINCIPLES.md, Escalation): changing it later needs the human.
 
 ## Step 5: The data
 
@@ -53,7 +53,7 @@ Give the flow's data the same weight as its screens. For what the flow stores or
 - **Egress:** database reads per request and per job, in bytes; plans bill for it and it grows with every screen that polls.
 - **Cost:** per month at those sizes, on the current plan of every paid service it touches.
 - **Duplication:** whether the same data is already stored elsewhere (another table, the device and the server); say which copy wins.
-- **Retention:** how long it is kept. Owner's call, and it must match the privacy text.
+- **Retention:** how long it is kept. Human's call, and it must match the privacy text.
 
 Every number is a bet, like the logic's; the build reports what it measured. A flow that stores nothing says so in one line.
 
@@ -61,9 +61,9 @@ The table stays true after approval: any later change to what is stored, how, fo
 
 ## Step 6: Approval
 
-Send the owner the flow's click-through to tap on their phone, with its logic beside it, and ask for comments on both. For each comment: change it, or say in one line why you'd keep it and let them decide. Say so when a comment works against INTENT.md.
+Send the human the flow's click-through to tap on their phone, with its logic beside it, and ask for comments on both. For each comment: change it, or say in one line why you'd keep it and let them decide. Say so when a comment works against INTENT.md.
 
-The gate is the owner's explicit yes to the flow: screens, logic and data together.
+The gate is the human's explicit yes to the flow: screens, logic and data together.
 
 ## The record
 
@@ -78,12 +78,12 @@ Design approved: 2026-12-05
 Logic
 - Readiness is recomputed when new HRV data arrives, at most hourly (bet: measure battery in the build).
 - "Ready" means HRV within 10% of the 7-day average (bet). Fewer than 3 days of data: shown as "estimate".
-- Morning notification only when readiness changed since yesterday. Owner's call.
+- Morning notification only when readiness changed since yesterday. Human's call.
 
 Data
 | What | Per person per day | At 100 / 10k people | Egress | Cost a month | Kept |
 |---|---|---|---|---|---|
-| HRV samples (on device, not sent) | ~300 rows, 20 KB (bet) | n/a | none | 0 | 90 days, owner's call |
+| HRV samples (on device, not sent) | ~300 rows, 20 KB (bet) | n/a | none | 0 | 90 days, human's call |
 
 | State id | What it shows |
 |---|---|
@@ -92,18 +92,18 @@ Data
 | today.estimate | As default, labelled "estimate" (not drawn) |
 ```
 
-**What clears "Design approved":** a change to the flow's logic, its data, or a line marked owner's call clears the date until the owner says yes again. A change to words or layout doesn't: the agent records it under the flow ("words changed 2026-12-08") and the owner sees it in the next report.
+**What clears "Design approved":** a change to the flow's logic, its data, or a line marked human's call clears the date until the human says yes again. A change to words or layout doesn't: the agent records it under the flow ("words changed 2026-12-08") and the human sees it in the next report.
 
 **The state tables are the one registry of state ids.** The launch argument that opens a state, the checks, the validation record and the release guard all read this same list; none keeps its own.
 
-Development adds the Built and Verified columns (skills/verify-states); validation will add the owner's device. A state's verification goes stale when its code changes, independent of the design approval.
+Development adds the Built and Verified columns (skills/verify-states); validation will add the human's device. A state's verification goes stale when its code changes, independent of the design approval.
 
 ## In Claude Code
 
 - One Claude Design canvas per app (the one the sketch started). One page (tab) per flow, with the scenario tree as a note and a link to the flow's section in PROTOTYPE.md.
 - One artboard per drawn state, its file named by the state id (for example `project/check-readiness/today.offline.dc.html`).
-- Prototype links make the flow play; send the owner its play link. The owner comments on artboards; answer and change them there.
-- A status note on each page shows "Approved 5 Dec", or "Changed since approval", so the owner sees it where they look.
+- Prototype links make the flow play; send the human its play link. The human comments on artboards; answer and change them there.
+- A status note on each page shows "Approved 5 Dec", or "Changed since approval", so the human sees it where they look.
 - Comparing a simulator screenshot with an artboard automatically has not been proven. Prove it on the first app, comparing content and layout only, before relying on it.
 
 ## Red flags

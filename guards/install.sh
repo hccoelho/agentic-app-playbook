@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs guards/flow-guard.sh as ~/.claude/hooks/flow-guard.sh. Run by the owner only; agents never run it.
+# Installs guards/flow-guard.sh as ~/.claude/hooks/flow-guard.sh. Run by the human only; agents never run it.
 # Keeps a timestamped backup of the old guard, prints what changed, and never edits a settings file.
 set -eu
 src="$(cd "$(dirname "$0")" && pwd)/flow-guard.sh"

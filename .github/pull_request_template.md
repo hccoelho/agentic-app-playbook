@@ -5,7 +5,7 @@
 <!-- The user question this answers, or the problem it fixes. Link the issue. -->
 
 ## Trade-offs
-<!-- Security and privacy trade-offs MUST be listed and need owner approval. Write "None" if there are none. -->
+<!-- Security and privacy trade-offs MUST be listed and need human approval. Write "None" if there are none. -->
 - Security:
 - Privacy:
 - Other (performance, size, new dependency, new pattern):
@@ -38,4 +38,4 @@ Review rounds: <n>  <!-- 0 until the night review; the merge guard reads both li
 - [ ] Tests, blast radius and screen validation (accessibility and Reduce Motion included) by an agent that did not build it
 - [ ] One independent review by a different model than the author (reviewer: ____ ), size questioned first
 - [ ] Security review done if this touches auth, payments, or hardware control
-- [ ] Owner's sign-off record names the test build
+- [ ] Human's sign-off record names the test build

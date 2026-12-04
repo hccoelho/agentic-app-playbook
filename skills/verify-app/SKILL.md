@@ -13,7 +13,7 @@ Pick the mode: **create** when the repo has no verification skill, **maintain** 
 
 ### 1. Learn the repo, not the user
 
-Answer these from the code. Ask the owner only what you can't observe.
+Answer these from the code. Ask the human only what you can't observe.
 
 - **Surface.** What does a user touch? iOS app, widget, watch app, web page, backend API, CLI. Pick the primary one and list the rest.
 - **Build and run.** The repo's own documented command first (Makefile, scripts, README). For iOS: scheme, destination, `xcodebuild` flags, any config or secrets stub the build needs (stubs only, never real keys).
@@ -58,7 +58,7 @@ Report what the skill covers, what it can't reach and why, and the evidence from
 
 A feature map goes stale as soon as the app changes. The unit of rigour is the feature: cover every feature file from source and drive every feature live.
 
-**Edit scope.** Only edit the verification skill's own folder. Never change product code here. A behaviour the map describes that the app no longer does is either map drift (fix the map) or a product regression (report it to the owner, keep it out of this change).
+**Edit scope.** Only edit the verification skill's own folder. Never change product code here. A behaviour the map describes that the app no longer does is either map drift (fix the map) or a product regression (report it to the human, keep it out of this change).
 
 1. **Index.** Read the feature map README and list its files. Fix missing, extra, duplicate, or dead entries.
 2. **Source pass.** For each feature file, read the code behind it, in parallel helpers where available. Each returns: what the feature does, its source entry points, likely drift with `file:line`, and one live recipe. Helpers never drive the app or edit files.
@@ -68,7 +68,7 @@ A feature map goes stale as soon as the app changes. The unit of rigour is the f
    - Evidence survives every cleanup, checked at its named location.
    - Nothing a drive started outlives it.
    - A feature that can't be reached is reported as unreachable with the missing prerequisite (account, entitlement, OS version, hardware) and the route tried.
-5. **Triage.** Wrong or missing description: fix the map. Working behaviour the harness can't drive: fix the harness and drive it again before shipping. Broken app behaviour: report it to the owner.
+5. **Triage.** Wrong or missing description: fix the map. Working behaviour the harness can't drive: fix the harness and drive it again before shipping. Broken app behaviour: report it to the human.
 6. **Outcome.** Say which:
    - **clean:** every feature covered, nothing to change, no PR.
    - **changed:** one small PR of proven corrections to the verification skill.

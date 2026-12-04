@@ -4,18 +4,18 @@ Reusable skills that put the playbook into practice. Each is a folder with a `SK
 
 | Skill | Use it when |
 |---|---|
-| [understand](understand/SKILL.md) | Starting a new app or a large feature: take the owner's hypothesis to a confirmed `INTENT.md`, questioning until the owner confirms the agent can predict their answers, and challenging assumptions both ways. |
-| [sketch](sketch/SKILL.md) | After the intent is confirmed: a quick shared picture from apps the owner likes, two or three directions, and a clickable sketch of the key flow. |
-| [app-foundation](app-foundation/SKILL.md) | After the sketch: the stack from the owner's profile or a few questions, a monorepo with only the folders the app needs, ARCHITECTURE.md, environments, guards, CI, states openable by id, the status page. |
-| [flow-spec](flow-spec/SKILL.md) | Just before a flow is built: its states with stable ids, its logic and data with numbers as bets, and the owner's approval. |
-| [night-check](night-check/SKILL.md) | After about 11 PM: the night gate's layers on the day's work (including taps for dead links, frame rate, a slop judgment and a different-model review), cleanup of the machine,, and each finding sorted into fix, decide and note, or hold for the owner. |
+| [understand](understand/SKILL.md) | Starting a new app or a large feature: take the human's hypothesis to a confirmed `INTENT.md`, questioning until the human confirms the agent can predict their answers, and challenging assumptions both ways. |
+| [sketch](sketch/SKILL.md) | After the intent is confirmed: a quick shared picture from apps the human likes, two or three directions, and a clickable sketch of the key flow. |
+| [app-foundation](app-foundation/SKILL.md) | After the sketch: the stack from the human's profile or a few questions, a monorepo with only the folders the app needs, ARCHITECTURE.md, environments, guards, CI, states openable by id, the status page. |
+| [flow-spec](flow-spec/SKILL.md) | Just before a flow is built: its states with stable ids, its logic and data with numbers as bets, and the human's approval. |
+| [night-check](night-check/SKILL.md) | After about 11 PM: the night gate's layers on the day's work (including taps for dead links, frame rate, a slop judgment and a different-model review), cleanup of the machine,, and each finding sorted into fix, decide and note, or hold for the human. |
 | [verify-states](verify-states/SKILL.md) | In the night check: mark each changed screen state built and verified, from captures of the real app by state id, logic tests seen failing, and a record that goes stale when the code changes. |
 | [release-and-operate](release-and-operate/SKILL.md) | At the night's integrate step and in production: modes (solo, beta, public), risk tiers, flag and phased rollouts, automatic stops, backward-compatible server deploys and rollback, and what agents may do alone in an incident. |
 | [verify-app](verify-app/SKILL.md) | An app repo has no scripted way to prove a feature works, or its verification map has drifted from the app. |
 | [blast-radius](blast-radius/SKILL.md) | In the night check (FLOW.md), on a change you don't fully trust, to find what it breaks outside the diff. |
 | [correct](correct/SKILL.md) | Agents keep making the same mistake in a repo. Turns each repeat into a check that fails. |
-| [decision-log](decision-log/SKILL.md) | Long, unattended, or multi-phase work that the owner reviews later. |
-| [chief-of-staff](chief-of-staff/SKILL.md) | You coordinate builder agents for an owner who decides the product: questions to reason with and a few guardrails. |
+| [decision-log](decision-log/SKILL.md) | Long, unattended, or multi-phase work that the human reviews later. |
+| [chief-of-staff](chief-of-staff/SKILL.md) | You coordinate builder agents for a human who decides the product: questions to reason with and a few guardrails. |
 
 ## Install in an app repo
 

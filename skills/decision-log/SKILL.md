@@ -1,11 +1,11 @@
 ---
 name: decision-log
-description: "Keep a reviewable decision trail for long, unattended, or multi-phase work: a TSV log with one row per decision (what, why, evidence, result), checked against what actually happened and reviewed by a different model before hand-back. Use when the owner steps away and reviews the work later."
+description: "Keep a reviewable decision trail for long, unattended, or multi-phase work: a TSV log with one row per decision (what, why, evidence, result), checked against what actually happened and reviewed by a different model before hand-back. Use when the human steps away and reviews the work later."
 ---
 
 # Decision log
 
-Keep one log per piece of work, so the owner can see what was decided, why, and what proves it, without reading the whole session.
+Keep one log per piece of work, so the human can see what was decided, why, and what proves it, without reading the whole session.
 
 ## Format
 
@@ -31,13 +31,13 @@ ts	phase	decision	why	evidence	result
 
 Use `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It adds the timestamp, writes the header on first use, keeps cells on one line, and prefixes a quote to any cell that starts with `=`, `+`, `-`, or `@` (after leading spaces or quote marks).
 
-Log decisions and checkpoints, not every action: a fork chosen, a unit finished with its verification result, a change of direction and what triggered it, a blocker, an escalation to the owner. In a loop, one row per iteration.
+Log decisions and checkpoints, not every action: a fork chosen, a unit finished with its verification result, a change of direction and what triggered it, a blocker, an escalation to the human. In a loop, one row per iteration.
 
 When a new session continues an existing log, its first row has phase `start`, names the time range of rows it didn't write, and identifies the session. Read the last rows first to see whether another session wrote since.
 
 ## Where it lives
 
-While working, keep it as `decisions.tsv` in the task worktree, or `.audit/<task>.tsv` when several efforts run at once, ignored by git. Task worktrees are deleted when the task ends (AGENTS.md), so before cleanup, save the log and the evidence it points to somewhere that lasts: commit it, attach it to the PR, or copy it to the location the owner config names. Give that location in the hand-back.
+While working, keep it as `decisions.tsv` in the task worktree, or `.audit/<task>.tsv` when several efforts run at once, ignored by git. Task worktrees are deleted when the task ends (AGENTS.md), so before cleanup, save the log and the evidence it points to somewhere that lasts: commit it, attach it to the PR, or copy it to the location the personal config names. Give that location in the hand-back.
 
 ## Rules
 
@@ -48,7 +48,7 @@ While working, keep it as `decisions.tsv` in the task worktree, or `.audit/<task
 ## Before handing back
 
 1. **Check the log against what happened.** Read this session's own history, and nothing else's. Every row maps to a real decision or action, and every evidence pointer resolves and shows what the row claims. Add rows for any fork or change of direction that shaped the work but wasn't logged. Never edit a wrong row; add one that corrects it.
-2. **Give the trail to the night's independent review** (FLOW.md step 4) with the day's work. The reviewer flags what the owner should look at: decisions with weak evidence, verification claimed without proof, risky or scope-creeping choices, and anything a quick skim would miss.
+2. **Give the trail to the night's independent review** (FLOW.md step 4) with the day's work. The reviewer flags what the human should look at: decisions with weak evidence, verification claimed without proof, risky or scope-creeping choices, and anything a quick skim would miss.
 3. **End the hand-back with an "Attention" section.** Name the reviewer's model on its own line, then each flag with the rows it refers to. "No flags" is a valid answer; a missing reviewer is not.
 
 Read the log with `column -s$'\t' -t decisions.tsv`, or open it on GitHub, which renders TSV as a table.

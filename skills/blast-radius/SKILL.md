@@ -42,7 +42,7 @@ For each fact, get as far down this list as is cheap, and say where you stopped:
 - **The one fact it's safe because of.** State it, say how far down the list you got, and show the proof. If you couldn't prove it, write "unproven".
 - **Risks.** Each with how it breaks, `file:line`, likelihood and cost, and how to check.
 - **Cleared.** What you checked and why it's fine.
-- **Unresolved.** Credible risks you could neither confirm nor clear, each with the missing evidence and the check or owner decision needed before merging.
+- **Unresolved.** Credible risks you could neither confirm nor clear, each with the missing evidence and the check or human decision needed before merging.
 - **Before merging.** The cheapest test or reproduction that would catch the real bug, including any script you wrote.
 
-Escalate any security or privacy risk to the owner (PRINCIPLES.md). Strip anything private before the write-up goes anywhere shared.
+Escalate any security or privacy risk to the human (PRINCIPLES.md). Strip anything private before the write-up goes anywhere shared.

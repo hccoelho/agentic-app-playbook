@@ -1,13 +1,13 @@
 ---
 name: night-check
-description: "Run the night gate on the day's work: eleven layers (static, logic, data integrity, UI against the design, interaction, UI regression, harness, security and privacy, performance and size, App Store readiness, review with a slop judgment), each with a clear pass or block, then sort every finding into fix, decide and note, or hold for the owner. Use after about 11 PM (FLOW.md step 4), by agents that did not build the work. The release guard reads its report."
+description: "Run the night gate on the day's work: eleven layers (static, logic, data integrity, UI against the design, interaction, UI regression, harness, security and privacy, performance and size, App Store readiness, review with a slop judgment), each with a clear pass or block, then sort every finding into fix, decide and note, or hold for the human. Use after about 11 PM (FLOW.md step 4), by agents that did not build the work. The release guard reads its report."
 ---
 
 # Night check
 
-You are the chief of staff running the night, with a night checker and an independent reviewer (AGENTS.md). By day the work was built to be shown (FLOW.md steps 1 to 3). Tonight you harden it: prove it is built right, fix what is wrong against the agreed spec, decide small things yourself, and hold back only what the owner must decide. Nobody waits for the owner at night.
+You are the chief of staff running the night, with a night checker and an independent reviewer (AGENTS.md). By day the work was built to be shown (FLOW.md steps 1 to 3). Tonight you harden it: prove it is built right, fix what is wrong against the agreed spec, decide small things yourself, and hold back only what the human must decide. Nobody waits for the human at night.
 
-Validation here is mostly agents and CI. The owner validates by using the app (FLOW.md step 3); this check proves what the owner's eyes can't.
+Validation here is mostly agents and CI. The human validates by using the app (FLOW.md step 3); this check proves what the human's eyes can't.
 
 ## The gate
 
@@ -21,7 +21,7 @@ The bar is high from night one: by day the bar is low on purpose, so `main` only
 | 4 | UI against the design | Each changed state, opened by its id in the real app, matches its artboard and its row in PROTOTYPE.md in content, layout and behaviour, at default and largest text, on the smallest and largest iPhone and iPhone Duo folded and unfolded, with an accessibility audit (VoiceOver labels, contrast, touch targets) (skills/verify-states) | Night checker captures; the design judge (AGENTS.md) judges every capture for completeness, looks, information and clarity, and draws any missing design (skills/verify-states) | Blocking |
 | 5 | Interaction | In each changed flow, the agent taps every control and link and plays every transition: no dead taps or links, no dead ends, back and dismiss always work, every state in the flow is reachable by using the app, motion matches the design and respects Reduce Motion | Night checker, with captures of anything broken | Blocking |
 | 6 | UI regression | Every state, changed or not, is captured by id and compared with its last verified capture. A classifier picks the states most likely affected: those behind today's changed files, those using a changed shared component or within the blast radius, and any whose pixels moved. Each picked state gets the agent's UI judgment, so regressions don't compound night after night. A change not explained by today's approved work is a regression | CI captures and flags; agent judges the picked states | Blocking on unexplained changes |
-| 7 | Harness | New code paths log what happened (system logs) and what the person did (business events named by flow and state id); logs pass the scrubber; every user-visible change is behind a flag that defaults off for everyone but the owner (ENGINEERING.md) | Agent, with a CI check for flags | Blocking |
+| 7 | Harness | New code paths log what happened (system logs) and what the person did (business events named by flow and state id); logs pass the scrubber; every user-visible change is behind a flag that defaults off for everyone but the human (ENGINEERING.md) | Agent, with a CI check for flags | Blocking |
 | 8 | Security, privacy, compliance | Dependency audit; entitlements and permissions diff; the App Privacy labels and privacy text match every flow's data table; a security review by the strongest model on auth, payments, data or hardware control (AGENTS.md) | CI and agent | Blocking |
 | 9 | Performance and reliability | Cold and warm launch, memory, hangs, download and install size, and server latency against the app's budgets (see "Budgets"); frame rate and hitches while scrolling every list and playing every transition in the changed flows (an `xctrace` Animation Hitches recording, plus the debug frame-rate overlay for the captures); measured values written back to the bets in PROTOTYPE.md | CI measures, agent writes back | Warning; blocking past a budget |
 | 10 | App Store readiness | The build would pass review: the privacy manifest and required-reason APIs are complete, every permission prompt has a clear purpose string, accounts can be deleted in the app, purchases use in-app purchase, sign-in options follow the guidelines, the demo mode works for the reviewer, no placeholder content; the strongest model checks changes against the current App Review Guidelines (checklists/LAUNCH.md) | CI for the manifest, agent for the rest | Blocking for anything that would be rejected |
@@ -29,14 +29,14 @@ The bar is high from night one: by day the bar is low on purpose, so `main` only
 
 ## The time limit
 
-The night must finish by about 6 AM owner time, on one Mac. Run the cheapest layers first and stop a branch of work at its first blocking failure (static, then logic, then the rest). Whatever isn't checked by then is held, not released unchecked, and the morning debrief says what ran out of time. Two nights in a row out of time means the gate is too big for the machine: bring the owner a proposal to cut or move a layer.
+The night must finish by about 6 AM human time, on one Mac. Run the cheapest layers first and stop a branch of work at its first blocking failure (static, then logic, then the rest). Whatever isn't checked by then is held, not released unchecked, and the morning debrief says what ran out of time. Two nights in a row out of time means the gate is too big for the machine: bring the human a proposal to cut or move a layer.
 
 ## Regression: wider than the change, and a smoke run every night
 
 Each night tests more than the change itself:
 
 - **Around the change:** all unit tests (they are cheap, so always all of them), plus layers 4 and 5 for every flow the blast radius reaches (skills/blast-radius), not only the flows that were edited. A change to a shared component re-checks every flow that uses it.
-- **The smoke run, every night, even with nothing changed:** in demo mode, tap through the happy path of every flow on the board marked Live or Working, open and capture every state by id, and run the canary on the owner's real account. It answers "does the app still work?" and catches what changed outside the code (an OS update, a server, a partner).
+- **The smoke run, every night, even with nothing changed:** in demo mode, tap through the happy path of every flow on the board marked Live or Working, open and capture every state by id, and run the canary on the human's real account. It answers "does the app still work?" and catches what changed outside the code (an OS update, a server, a partner).
 - **Everything, once a week:** layer 5 on every flow, not only changed ones, and the performance layer on every screen.
 
 A regression found by any of these goes on the board as a Regression item, with the test or capture that would have caught it added.
@@ -61,7 +61,7 @@ Every app keeps its budgets in `docs/DEV-FLOW.md`, set at foundation from these 
 
 Layer 9 blocks past a budget; a growth of more than 10% in one night is a warning that goes in the morning debrief.
 
-**Size is reviewed, never accepted as it is** (owner, 2026-12-04). A budget is a ceiling, not a target. Every night layer 9 lists the biggest parts of the download and asks what can be deleted (unused assets, code, fonts, dependencies, images larger than shown), and each new asset or dependency states its size and why it can't be smaller. Ways to get smaller: asset catalogues and app thinning, on-demand resources or background assets for large media, no unused dependencies (ENGINEERING.md), work moved off the launch path, and launch measured after every dependency added.
+**Size is reviewed, never accepted as it is** (human, 2026-12-04). A budget is a ceiling, not a target. Every night layer 9 lists the biggest parts of the download and asks what can be deleted (unused assets, code, fonts, dependencies, images larger than shown), and each new asset or dependency states its size and why it can't be smaller. Ways to get smaller: asset catalogues and app thinning, on-demand resources or background assets for large media, no unused dependencies (ENGINEERING.md), work moved off the launch path, and launch measured after every dependency added.
 
 ## Reviewers
 
@@ -88,7 +88,7 @@ The night ends by leaving the machine as it found it, so the next day's builds a
 - Delete the simulators, worktrees, DerivedData folders and build products the night created, and DerivedData for branches that have merged or closed.
 - Keep only the latest verified capture per state id and the evidence the night report links; delete older captures and recordings.
 - Clear package and tool caches only when free disk is under the floor in ENGINEERING.md.
-- Never touch the owner's files, other apps' folders, or another running agent's simulator or worktree; delete only what a run created, by path, never by process name.
+- Never touch the human's files, other apps' folders, or another running agent's simulator or worktree; delete only what a run created, by path, never by process name.
 - Report free disk before and after in the night report.
 
 ## Sorting the findings
@@ -99,7 +99,7 @@ Every finding from every layer gets one of three outcomes. When unsure between t
 |---|---|---|
 | **Fix** | The build is wrong against the approved spec, the agreed plan or ENGINEERING.md | Fix it tonight, with the check that caught it passing after. If a fix fails twice, hold the item. |
 | **Decide and note** | A small call the spec didn't cover, reversible, inside the agreed plan, touching one flow | Make the call (prefer the reversible, smaller option), record it in the decision log with how to undo it, list it in the morning debrief. |
-| **Hold** | It touches product behaviour, security, privacy, compliance, money, data or credentials (PRINCIPLES.md, Escalation); or its blast radius goes beyond the flow (shared components, migrations, more than one flow, server behaviour other apps use); or you cannot reason out how to validate it | Keep that item out of the release, release the rest, and bring it to the owner in the morning with options and a recommendation. |
+| **Hold** | It touches product behaviour, security, privacy, compliance, money, data or credentials (PRINCIPLES.md, Escalation); or its blast radius goes beyond the flow (shared components, migrations, more than one flow, server behaviour other apps use); or you cannot reason out how to validate it | Keep that item out of the release, release the rest, and bring it to the human in the morning with options and a recommendation. |
 
 Use skills/blast-radius to decide the reach of anything you don't fully trust.
 
@@ -110,7 +110,7 @@ Write one night report per run, in the app repo at `docs/nights/<YYYY-MM-DD>.md`
 - The gate table with each layer's result, the commands or CI run behind it, and links to the evidence. The machine record of each run is **green** (every step ran here and passed), **partial** (a step was skipped and none failed; the report links the earlier proof of each skipped step) or **red**, and a rerun adds a record, never overwrites one (Wattful: `overnight.py`).
 - Fixed, decided and held items, one line each.
 - How long each layer took, and anything that ran out of time, for the morning retro (skills/chief-of-staff, "The retro").
-- What the morning debrief needs (skills/chief-of-staff, "The morning debrief"): what shipped, what was held and why, the trade-offs decided, and what needs the owner's yes, ranked. Held items past the top one wait their turn on the board.
+- What the morning debrief needs (skills/chief-of-staff, "The morning debrief"): what shipped, what was held and why, the trade-offs decided, and what needs the human's yes, ranked. Held items past the top one wait their turn on the board.
 
 The release guard (guards/README.md, gate A) already refuses a release with failing checks or a stale state. Every layer that CI runs is a required check on the release PR, so it is in that list.
 
