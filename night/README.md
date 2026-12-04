@@ -7,7 +7,7 @@ What starts the night check (skills/night-check) on the human's Mac, unattended.
 `run-night.sh` runs one `claude -p` call per stage, in the app repo, after about 11 PM:
 
 1. **Check:** the night gate, writing `docs/nights/<date>.md` and a JSON verdict (`--json-schema`), so the release decision reads data, not prose.
-2. **Integrate:** only if the verdict says so and the human's sign-off exists; the release guard (guards/) still checks every merge.
+2. **Integrate:** only if the verdict says so and the human's sign-off exists; the release guard (guards/) still checks every merge. To hold items out: cut a release branch at the exact commit the gate checked, revert each held PR on it (one revert per PR), merge that branch to main, then open a sync PR from main back to the integration branch so the two don't drift. Held work stays on the integration branch for the next day.
 3. **Token table:** `costs.json` with each stage's cost, turns and token usage, from the `-p` results.
 4. **Weekly, on Sundays:** a prompt audit (`/doctor prompt-audit`) of the app's instruction files, for the retro.
 5. **Retro and debrief:** the morning debrief and the retro's proposals (skills/chief-of-staff).
