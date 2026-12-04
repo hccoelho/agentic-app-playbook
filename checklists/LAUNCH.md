@@ -30,6 +30,9 @@ Complete before inviting external testers; the build goes through Beta App Revie
 - [ ] All of these match what the code and every dependency actually collect (check network calls and SDKs, not just intent).
 - [ ] The privacy manifest is present and accurate.
 
+## Languages
+- [ ] Every screen checked in each supported language, including alerts, notifications and widgets: nothing truncated or overlapping, and nothing untranslated except the names and glossary terms ENGINEERING.md allows.
+
 ## Web page (30 seconds)
 - [ ] One page per app that a visitor understands in 30 seconds: what it does, a short video, the privacy promise, and a download or TestFlight link.
 - [ ] Support contact and privacy policy links work.

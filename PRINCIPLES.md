@@ -42,7 +42,7 @@ In practice:
 - The ambient layer runs at a fixed pace only on onboarding screens, before the user has data. When data is stale or offline it stops moving but stays visible. Under Reduce Motion it is hidden. While the app is in the background it does no work.
 - It sits behind the content at low contrast and never pulses, bounces, or glows. Nothing else loops for decoration.
 - Its cost is measured like any background work (principle 5): no launch-time regression, and battery impact checked before release.
-- Accessibility (Dynamic Type, VoiceOver, contrast) and Reduce Motion are built in from the first screen, not retrofitted.
+- Accessibility (Dynamic Type, VoiceOver, contrast), Reduce Motion and translation into every supported language are built in from the first screen, not retrofitted.
 
 ## 5. Fast and light
 

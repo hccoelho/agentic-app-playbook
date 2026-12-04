@@ -54,6 +54,16 @@ Third-party data and device providers sit behind a backend interface.
 - Support Dynamic Type, VoiceOver labels, Dark Mode, and Reduce Motion in every screen.
 - Every screen has previews for loading, empty, stale/offline, and error states.
 
+## Localization
+
+Translation is built in, like accessibility: a screen isn't done until it reads correctly in every supported language.
+
+- Every user-visible string goes through the platform's localization system from its first commit: views, alerts, notifications, widgets and errors. No hard-coded copy.
+- Product words (tier names, labels, statuses) are translated like any other string. Only the app's and the company's names stay as they are. Keeping any other word untranslated is the human's decision, recorded in the app's glossary.
+- A PR that adds or changes a string updates, or explicitly reviews, that string in every supported language in the same PR.
+- Numbers, currency, percentages and dates use the person's locale formatters, never string concatenation.
+- Check layouts in the longest supported language and at the largest Dynamic Type size. Text may wrap or scroll, but never truncates meaning.
+
 ## Backend conventions
 
 - Stateless request handlers; validate every input at the boundary.
