@@ -1,0 +1,41 @@
+name: Lesson check
+# Lesson PRs (title "Lesson: ..." or branch "lesson/...") must follow .github/PULL_REQUEST_TEMPLATE/lesson.md
+# and must not carry app-specific details. See AGENTS.md, "How the playbook evolves".
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  lesson:
+    if: startsWith(github.event.pull_request.title, 'Lesson:') || startsWith(github.head_ref, 'lesson/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Template sections and approval
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          fail=0
+          for h in "## The rule" "## Evidence" "## Why it's general" "## Where it goes" "## A check instead?" "## Privacy check"; do
+            section=$(printf '%s\n' "$BODY" | awk -v h="$h" '$0==h{f=1;next} /^## /{f=0} f' | sed '/<!--/,/-->/d' | tr -d '[:space:]')
+            if [ -z "$section" ]; then echo "::error::Section '$h' is missing or empty."; fail=1; fi
+          done
+          printf '%s\n' "$BODY" | grep -Eq '^- \[x\] Nothing particular to my app' || { echo "::error::Tick the privacy check."; fail=1; }
+          printf '%s\n' "$BODY" | grep -Eq "^Approved by the app's human: [^<[:space:]]" || { echo "::error::Add the line \"Approved by the app's human: <date, how>\"."; fail=1; }
+          exit $fail
+      - name: No app-specific details
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          added=$(git diff "$BASE"...HEAD | grep '^+' | grep -v '^+++' || true)
+          text=$(printf '%s\n%s\n' "$BODY" "$added")
+          hits=$(printf '%s\n' "$text" | grep -nEo '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|/Users/[^ ]+|/home/[^ ]+|(sk|pk|ghp|gho|xox[abp])[-_][A-Za-z0-9]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY|https?://[^ )]+' | grep -vE 'github\.com/hccoelho/agentic-app-playbook|developer\.apple\.com|noreply@' || true)
+          if [ -n "$hits" ]; then
+            echo "::error::Possible app-specific or private details (emails, paths, keys, links). Remove them or explain in the PR why they are general:"
+            printf '%s\n' "$hits"
+            exit 1
+          fi
