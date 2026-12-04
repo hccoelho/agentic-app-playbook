@@ -1,13 +1,15 @@
 # Where work runs
 
+**This is a default you can change, not a rule.** Each person decides what runs in the cloud and what stays on their own machine. The only hard limit is Apple's: iOS builds, the simulator and signing need macOS. The baseline below suits someone who wants a light Mac and no personal credentials in the cloud.
+
 Two places, joined by GitHub. Work moves between them only as commits, PRs and files; if it isn't there, the other side can't see it.
 
-## The rule
+## The baseline
 
 - **The cloud does the thinking and everything that runs on Linux.** That means planning, specs, the board, the retro, backend and web code with their tests, code review, scheduled checks, the heartbeat and incident triage. It runs while the human's computer is off. A Claude project is the home for this: one coordinator, a thread per piece of work, and shared memory and files.
 - **The human's Mac does two things only:**
   1. **Apple's tools:** building the iOS app, the simulator (screenshots, videos, tap-throughs, the night's UI checks), performance capture, and signing. They only run on macOS.
-  2. **Anything signed in as the human:** their apps, browser sessions, keychain, Apple ID and personal accounts. The human's credentials never go to the cloud.
+  2. **Anything signed in as the human:** their apps, browser sessions, keychain, Apple ID and personal accounts. By default, the human's credentials never go to the cloud.
 
 A project thread hands a Mac step to the Mac through a Remote Control session, which the human approves once per folder. That session's subagents run on the Mac too. The night run is started by launchd on the Mac (night/README.md).
 

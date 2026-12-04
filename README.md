@@ -20,7 +20,7 @@ How one person builds and runs mobile apps with autonomous AI agents doing most 
 | | |
 |---|---|
 | [FLOW.md](FLOW.md) | The daily flow: align, build, phone by day; check and integrate at night. Start here. |
-| [MACHINES.md](MACHINES.md) | Where work runs: the cloud for thinking and Linux work, the Mac for Apple tools and anything signed in as the human. |
+| [MACHINES.md](MACHINES.md) | Where work runs (a default you can change): the cloud for thinking and Linux work, the Mac for Apple tools and anything signed in as the human. |
 | [PRINCIPLES.md](PRINCIPLES.md) | Ranked principles, and what always goes to the human. |
 | [KICKOFF.md](KICKOFF.md) | Starting a new app: alignment with the human, a sketch, the foundation, then a spec per flow. |
 | [AGENTS.md](AGENTS.md) | Agent roles, expert personas, proof, review pairing, and the defences against drift. |
