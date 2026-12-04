@@ -26,4 +26,6 @@ A project thread hands a Mac step to the Mac through a Remote Control session, w
 
 - **Official builds go to Xcode Cloud** (ENGINEERING.md), so the Mac mini isn't held up archiving.
 - **Keep app logic in a plain Swift package that doesn't import SwiftUI or UIKit,** so its unit tests and linting run on Linux.
-- **One agent uses the simulator at a time**, as the journal of 2026-11-12 records.
+- **Simulators run in parallel, one per agent.** Each agent gets its own simulator, cloned with `xcrun simctl clone` and named after its task, so nothing is shared. The human's own simulator is reserved for the agent showing them work. The 2026-11-12 journal records what happened when two agents shared one.
+- **Build once, run on many.** A build is the heavy part. Build the app once, then install the same app on every simulator that needs it in parallel (iPhone, iPhone Duo folded and unfolded, a small screen).
+- **Cap it by the machine, not by habit.** Watch CPU, memory and disk. Start with two builds and about four simulators running at once on a Mac mini, then adjust from the night's timings.
