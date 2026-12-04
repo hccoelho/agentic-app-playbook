@@ -53,7 +53,7 @@ The design canvas is the spec and the place the human validates without reading 
 - Tag every screen for what it is: designed, built today, sketch, or not designed.
 - Under the tree: a short checklist of the page's rules, and a short list of open decisions, each with options and your recommendation. Details go on a second page.
 - The night checker compares what was built with it state by state on the simulator, using demo accounts and fixtures to reach each scenario.
-- Validated means someone looked. Every screen state has a way to open it on demand and a record of when it was last checked and how. A change re-checks only the states it could have affected.
+- Validated means someone looked. Every screen state has a way to open it on demand and a record of when it was last checked and how. Show that record where the human looks: beside each artboard, the latest capture of that state from the running app, with when it was taken, on which build, and whether someone looked. A change re-checks only the states it could have affected.
 
 The limit: the canvas validates only what is drawn. Missing states (empty, offline, stale, error, first run) are the first thing to hunt.
 
