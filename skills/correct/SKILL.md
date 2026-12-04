@@ -1,11 +1,11 @@
 ---
 name: correct
-description: "Find the mistakes agents keep repeating in a repo and make each one impossible: architecture first, then types, then a lint or CI check whose error names the fix, then a test, and written rules last. Prove each check fails on a real past mistake. Use after the owner corrects the same thing twice, or for a periodic clean-up."
+description: "Find the mistakes agents keep repeating in a repo and make each one impossible: architecture first, then types, then a lint or CI check whose error names the fix, then a test, and written rules last. Prove each check fails on a real past mistake. Use after the human corrects the same thing twice, or for a periodic clean-up."
 ---
 
 # Correct
 
-The owner keeps correcting agents for the same mistakes. Change the repo so the next agent can't make them. This is the playbook's "a mistake caught twice becomes a rule and an automated check" (README.md), done as a routine.
+The human keeps correcting agents for the same mistakes. Change the repo so the next agent can't make them. This is the playbook's "a mistake caught twice becomes a rule and an automated check" (README.md), done as a routine.
 
 Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
 
@@ -23,13 +23,13 @@ Read recent commits, reverts, review comments, PR feedback, the feedback-loop di
 
 ## Fix and prove
 
-Fix the most frequent classes first, one small PR each (PRINCIPLES.md, small and reversible). Prove each new check fails on a real past mistake and passes on the corrected code, and paste both outputs in the PR. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and the owner's approval.
+Fix the most frequent classes first, one small PR each (PRINCIPLES.md, small and reversible). Prove each new check fails on a real past mistake and passes on the corrected code, and paste both outputs in the PR. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and the human's approval.
 
 ## Keep the rule table
 
-Keep a table in the app repo's `AGENTS.md` pairing each rule with what enforces it (an architecture boundary, a type, a check, a test, or "written rule only"). When the owner corrects an agent, fix the mistake and add the rule. If the rule was already there and nothing enforces it, it's a repeat: fix it at a higher level in the same change. Remove a rule once its mistake can't happen.
+Keep a table in the app repo's `AGENTS.md` pairing each rule with what enforces it (an architecture boundary, a type, a check, a test, or "written rule only"). When the human corrects an agent, fix the mistake and add the rule. If the rule was already there and nothing enforces it, it's a repeat: fix it at a higher level in the same change. Remove a rule once its mistake can't happen.
 
-A lesson that applies to every app goes to this playbook as a small PR, following "Adding a lesson" in README.md. Changes to PRINCIPLES.md need the owner's explicit sign-off.
+A lesson that applies to every app goes to this playbook as a small PR, following "Adding a lesson" in README.md. Changes to PRINCIPLES.md need the human's explicit sign-off.
 
 ## Reply
 

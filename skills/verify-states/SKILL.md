@@ -5,7 +5,7 @@ description: "Mark a flow's screen states built and verified: capture each chang
 
 # Verify states
 
-You are the night checker, or the chief of staff reviewing the night checker's work. The day's builds are done and the owner has looked at them. Now prove that what was built matches the approved spec (`docs/PROTOTYPE.md`, written with skills/flow-spec), state by state, with evidence someone else can open.
+You are the night checker, or the chief of staff reviewing the night checker's work. The day's builds are done and the human has looked at them. Now prove that what was built matches the approved spec (`docs/PROTOTYPE.md`, written with skills/flow-spec), state by state, with evidence someone else can open.
 
 You never verify your own build (AGENTS.md). A builder's screenshot from the day is a preview, not evidence.
 
@@ -31,7 +31,7 @@ For each state on the list:
 
 - Build once from the release commit; open each state by its id on a fresh simulator, with its fixture. Capture at default and largest text size, plus offline when the state shows data (AGENTS.md, proof).
 - Put the captures where the app's verify skill says (skills/verify-app), one folder per state id.
-- Compare with the spec. A mismatch is a finding: either the build is wrong (fix it tomorrow, or hold it from the release) or the spec is (bring it to the owner; the spec changes before the code, skills/flow-spec).
+- Compare with the spec. A mismatch is a finding: either the build is wrong (fix it tomorrow, or hold it from the release) or the spec is (bring it to the human; the spec changes before the code, skills/flow-spec).
 - A state that can't be opened by its id is a finding, not a skip.
 
 ## When there is no design to check against
@@ -41,20 +41,20 @@ A state with no artboard can't be verified against one, so never skip it and nev
 - Draw the missing screen or variant on the canvas, in the direction at the top of PROTOTYPE.md, using the design system's components, to the same standard as the approved screens. Name the artboard by its state id and mark it "Drawn by agent, not approved".
 - Verify the build against it as usual. The state counts as verified for the night, and its row in PROTOTYPE.md says the design is the agent's.
 - If the standard can't be reached (the data doesn't exist, the layout can't hold the content, or the state needs a product decision), draw the best version, flag it, and treat it as a held item if it touches product behaviour (skills/night-check).
-- List every agent-drawn design in the morning summary; the owner approves or corrects it on the canvas like any other.
+- List every agent-drawn design in the morning summary; the human approves or corrects it on the canvas like any other.
 
 ## The tick on the canvas
 
-Every artboard carries a status note the owner sees where they look, updated by every night: **Verified** with the build, date and a link to the night report; **Changed since verified**; **Failed** with the reason; or **Drawn by agent, not approved**. PROTOTYPE.md's Verified column and the canvas note say the same thing; the night writes both.
+Every artboard carries a status note the human sees where they look, updated by every night: **Verified** with the build, date and a link to the night report; **Changed since verified**; **Failed** with the reason; or **Drawn by agent, not approved**. PROTOTYPE.md's Verified column and the canvas note say the same thing; the night writes both.
 
 ## Step 3: Logic and bets
 
 - For each logic line that changed, run its test, break the rule on purpose, see the test fail, restore. Record the break in the PR (one line: what was broken, which test failed).
-- For each bet the build measured ("hourly, bet: measure battery"), write the measured value next to it in PROTOTYPE.md with the date. A measurement that misses the bet by a lot, or touches a line marked owner's call, goes to the owner in the morning summary; it is not changed silently.
+- For each bet the build measured ("hourly, bet: measure battery"), write the measured value next to it in PROTOTYPE.md with the date. A measurement that misses the bet by a lot, or touches a line marked human's call, goes to the human in the morning summary; it is not changed silently.
 
-## Step 4: The owner's real account
+## Step 4: The human's real account
 
-Once per flow, after its first build, open the flow on the owner's real account through the read-only view set up at foundation. Fixtures passed on Wattful while the owner's real homes were broken. A difference between fixtures and real data is a finding, and usually a missing state for the flow spec.
+Once per flow, after its first build, open the flow on the human's real account through the read-only view set up at foundation. Fixtures passed on Wattful while the human's real homes were broken. A difference between fixtures and real data is a finding, and usually a missing state for the flow spec.
 
 ## The record
 
@@ -86,5 +86,5 @@ The day stays fast because nothing above runs by day (FLOW.md). At night, check 
 - A capture from a preview, a snapshot test or a mock instead of the running app.
 - A logic test that was never seen failing.
 - A Verified column edited by hand, or staleness cleared without a new capture.
-- Only fixtures, never the owner's real account.
-- A bet's measured value changed in the spec without telling the owner.
+- Only fixtures, never the human's real account.
+- A bet's measured value changed in the spec without telling the human.

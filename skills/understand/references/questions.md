@@ -1,6 +1,6 @@
 # Lines of questioning
 
-Seven lines, in the order they usually unlock each other. Each line has what you are trying to learn, starter questions, and the challenge to raise if the answer rests on an untested belief. Skip a line the owner has already answered; never ask a starter question word for word if the conversation gives you a better one. Always attach your guess.
+Seven lines, in the order they usually unlock each other. Each line has what you are trying to learn, starter questions, and the challenge to raise if the answer rests on an untested belief. Skip a line the human has already answered; never ask a starter question word for word if the conversation gives you a better one. Always attach your guess.
 
 ## 1. The problem
 
@@ -14,7 +14,7 @@ Seven lines, in the order they usually unlock each other. Each line has what you
 
 ## 2. The person
 
-**Learn:** who exactly has the problem, and whether the owner is one of them.
+**Learn:** who exactly has the problem, and whether the human is one of them.
 
 - Is this for you first, or for someone you know?
 - Describe one real person who would use it. What do they already use?
@@ -41,7 +41,7 @@ Seven lines, in the order they usually unlock each other. Each line has what you
 - Does the answer need to reach you without opening the app (notification, widget, watch, Live Activity)?
 - Does it need to work offline or with a bad connection?
 
-**Challenge if:** the owner pictures long sessions for something used on the move, or a glance for something that needs input. Ask about the last real moment, not the ideal one.
+**Challenge if:** the human pictures long sessions for something used on the move, or a glance for something that needs input. Ask about the last real moment, not the ideal one.
 
 ## 5. Success
 
@@ -55,7 +55,7 @@ Seven lines, in the order they usually unlock each other. Each line has what you
 
 ## 6. Constraints
 
-**Learn:** the limits that bind: time, money, platforms, privacy, hardware, the owner's own hours.
+**Learn:** the limits that bind: time, money, platforms, privacy, hardware, the human's own hours.
 
 - When does the first version need to be on your phone? On other people's?
 - Is there a budget for paid services, and a limit per month?
@@ -74,7 +74,7 @@ Seven lines, in the order they usually unlock each other. Each line has what you
 - Which ideas are for later, not now?
 - What would turn this into a different app?
 
-**Challenge if:** "not doing" is empty or trivial. Propose two things you think should be left out and see whether the owner agrees.
+**Challenge if:** "not doing" is empty or trivial. Propose two things you think should be left out and see whether the human agrees.
 
 ## Features, last
 

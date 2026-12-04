@@ -6,30 +6,30 @@ How one person builds and runs mobile apps with autonomous AI agents doing most 
 
 ## The idea in one minute
 
-**The owner** is the one person accountable for an app. They decide what gets built and whether it's right, use it on their own phone, sign off each release, and do or approve anything that can't be undone or speaks in their name: the App Store, money, legal, user data and messages to users. Agents do everything else. Each app has exactly one owner; on a team, others can contribute, but one named person signs off.
+**The human** is the one person accountable for an app. They decide what gets built and whether it's right, use it on their own phone, sign off each release, and do or approve anything that can't be undone or speaks in their name: the App Store, money, legal, user data and messages to users. Agents do everything else. Each app has exactly one: on a team, many people can contribute, but one named person is "the human" here and signs off.
 
-- **The owner decides what is right; agents prove it's built right.** The owner's time goes to product calls and to using the app; agents do the building, checking and reporting.
-- **Look by day, check by night.** By day, work lands fast on an integration branch and goes straight to the owner's phone for feedback. At night, agents run a strict gate (CI, design matching, regression, performance, security, App Store readiness, and review by a different model than the builder), and only what passes is merged to `main`. See [FLOW.md](FLOW.md).
+- **The human decides what is right; agents prove it's built right.** The human's time goes to product calls and to using the app; agents do the building, checking and reporting.
+- **Look by day, check by night.** By day, work lands fast on an integration branch and goes straight to the human's phone for feedback. At night, agents run a strict gate (CI, design matching, regression, performance, security, App Store readiness, and review by a different model than the builder), and only what passes is merged to `main`. See [FLOW.md](FLOW.md).
 - **The builder never checks its own work.** Reviews, design judgment and validation come from other agents and other models.
-- **Rules the machine enforces, not rules agents must remember.** Hooks and a guard script block releases without the owner's sign-off, and re-inject the flow after every compaction, because agents drift.
-- **The owner approves anything that can't be undone:** releases, data changes, money, the store, anything public in their name ([PRINCIPLES.md](PRINCIPLES.md), Escalation).
-- **The process improves itself.** A daily retro proposes at most two changes, including a token saving each week, and the owner picks.
+- **Rules the machine enforces, not rules agents must remember.** Hooks and a guard script block releases without the human's sign-off, and re-inject the flow after every compaction, because agents drift.
+- **The human approves anything that can't be undone:** releases, data changes, money, the store, anything public in their name ([PRINCIPLES.md](PRINCIPLES.md), Escalation).
+- **The process improves itself.** A daily retro proposes at most two changes, including a token saving each week, and the human picks.
 
 ## What's here
 
 | | |
 |---|---|
 | [FLOW.md](FLOW.md) | The daily flow: align, build, phone by day; check and integrate at night. Start here. |
-| [PRINCIPLES.md](PRINCIPLES.md) | Ranked principles, and what always goes to the owner. |
-| [KICKOFF.md](KICKOFF.md) | Starting a new app: alignment with the owner, a sketch, the foundation, then a spec per flow. |
+| [PRINCIPLES.md](PRINCIPLES.md) | Ranked principles, and what always goes to the human. |
+| [KICKOFF.md](KICKOFF.md) | Starting a new app: alignment with the human, a sketch, the foundation, then a spec per flow. |
 | [AGENTS.md](AGENTS.md) | Agent roles, expert personas, proof, review pairing, and the defences against drift. |
 | [ENGINEERING.md](ENGINEERING.md) | Code and architecture rules, and what every app has from its first commit. |
 | [skills/](skills/README.md) | Claude Code skills for each phase: understand, sketch, flow spec, foundation, verify states, night check, release and operate, chief of staff, and more. |
 | [agents/](agents/), [hooks/](hooks/hooks.json) | Subagent definitions (builder, night checker, design judge, reviewer, experts, product analyst) and the hooks that hold them to the flow. |
-| [guards/](guards/README.md) | The release guard: a hook that refuses merges and releases the owner hasn't signed off. |
+| [guards/](guards/README.md) | The release guard: a hook that refuses merges and releases the human hasn't signed off. |
 | [night/](night/README.md) | The unattended night run on a Mac: launcher, schedule, heartbeat. |
 | [ci/](ci/README.md), [checklists/](checklists/) | Automated checks each app adopts; launch and feedback-loop checklists. |
-| [examples/](examples/) | An example owner config to copy and fill in. |
+| [examples/](examples/) | An example personal config to copy and fill in. |
 
 ## Install the skills
 
@@ -44,7 +44,7 @@ This installs every skill in `skills/` as one plugin, so app repos don't need th
 ## How to use it
 
 - **Humans:** read PRINCIPLES.md once, then use the PR template and checklists as you work.
-- **Agents:** read FLOW.md, PRINCIPLES.md, ENGINEERING.md, and AGENTS.md before any task. The playbook is read-only reference; do the work in a task worktree of the app repo (see AGENTS.md). Load the owner config (a private copy of `examples/owner-config.example.md`, at the path the owner specifies) for app-specific values.
+- **Agents:** read FLOW.md, PRINCIPLES.md, ENGINEERING.md, and AGENTS.md before any task. The playbook is read-only reference; do the work in a task worktree of the app repo (see AGENTS.md). Load the personal config (a private copy of `examples/personal-config.example.md`, at the path the human specifies) for app-specific values.
 - **Each app repo** keeps its own `ARCHITECTURE.md` (the one approved way to do each thing) and links back here. If an app repo and this playbook disagree, raise it; don't silently diverge.
 - **Short copies** of this playbook (agent skills, prompts) must defer to this repo when they conflict.
 

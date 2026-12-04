@@ -91,7 +91,7 @@ run "change PR with no size line"               deny  "$T/app"   "$M 20 --squash
 run "size line understates the diff"            deny  "$T/app"   "$M 21 --squash"
 run "over the limit without a reason"           deny  "$T/app"   "$M 22 --squash"
 run "over the limit with a reason"              allow "$T/app"   "$M 23 --squash"
-run "two review rounds, no owner decision"      deny  "$T/app"   "$M 24 --squash"
+run "two review rounds, no human decision"      deny  "$T/app"   "$M 24 --squash"
 run "docs-only PR"                              allow "$T/app"   "$M 25 --squash"
 run "good change PR"                            allow "$T/app"   "$M 26 --subject \"Add the day card\" --squash"
 run "compound: change PR + release riding"      deny  "$T/app"   "$M 26 --squash && $M 10 --squash"

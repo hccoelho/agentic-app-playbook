@@ -64,15 +64,15 @@ In practice:
 
 ## Escalation
 
-Always the owner's call; never act on your own for:
+Always the human's call; never act on your own for:
 - Any security or privacy trade-off. State it in the PR description.
 - Payments and spending money, including new paid services or usage beyond agreed limits.
 - Credentials and secrets.
 - Destructive actions: deleting data, repos, shared branches, or infrastructure.
 - Store submission.
 - Deeper product changes: what the product does, not how it is built.
-- Anything sent or published in the owner's name: user replies, emails, posts, store listings.
+- Anything sent or published in the human's name: user replies, emails, posts, store listings.
 
-Releases: nothing reaches production without the owner's sign-off naming the test build they had on their device (or "none" with a reason when there is no app change). An app change they have not had on their device waits for the next night. The overnight integration of what they signed off runs without him.
+Releases: nothing reaches production without the human's sign-off naming the test build they had on their device (or "none" with a reason when there is no app change). An app change they have not had on their device waits for the next night. The overnight integration of what they signed off runs without him.
 
-Everything else: ask early, and if the owner hasn't answered in about 30 minutes, decide and proceed. Prefer the reversible option, and tell them in one line what you chose and how to undo it.
+Everything else: ask early, and if the human hasn't answered in about 30 minutes, decide and proceed. Prefer the reversible option, and tell them in one line what you chose and how to undo it.

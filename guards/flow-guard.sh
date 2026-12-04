@@ -53,9 +53,9 @@ SIGNOFF="$SIGNDIR/$day"
 
 # Gate A: release (merge into or push to $PROD, gh workflow run). $1 = what, $2 = PR number for a merge.
 release() {
-  [ -f "$SIGNOFF" ] || deny "$1 needs the owner's sign-off for $day, and there is none. Ask the owner to sign off; it is recorded as $SIGNOFF."
+  [ -f "$SIGNOFF" ] || deny "$1 needs the human's sign-off for $day, and there is none. Ask the human to sign off; it is recorded as $SIGNOFF."
   if [ "$TESTBUILD" = true ] && ! grep -Eq '^Test build: ([0-9]{6,}|none - .+)' "$SIGNOFF"; then
-    deny "the sign-off for $day does not name a test build. Add 'Test build: <build number>' (or 'Test build: none - <why>') to $SIGNOFF only after the owner has had that build."
+    deny "the sign-off for $day does not name a test build. Add 'Test build: <build number>' (or 'Test build: none - <why>') to $SIGNOFF only after the human has had that build."
   fi
   if [ -n "$2" ]; then
     checks=$(gh pr checks "$2" --repo "$REPO" --json name,bucket 2>&1 </dev/null)
@@ -98,7 +98,7 @@ change() {
   [ "$prod" -gt "$MAXLINES" ] && ! echo "$body" | grep -q '^Size reason:' && deny "PR #$1 changes $prod product lines, over the $MAXLINES limit; add a line 'Size reason: <why it cannot be smaller>' or split it."
   rounds=$(echo "$body" | grep -Eo 'Review rounds: [0-9]+' | head -1 | grep -Eo '[0-9]+$')
   [ -z "$rounds" ] && deny "PR #$1 has no 'Review rounds: <n>' line; add it."
-  [ "$rounds" -ge 2 ] && ! echo "$body" | grep -q '^Owner decision:' && deny "PR #$1 took $rounds review rounds; a second round means the design is in question, so it needs a line 'Owner decision: <what the owner decided>'."
+  [ "$rounds" -ge 2 ] && ! echo "$body" | grep -q '^Human decision:' && deny "PR #$1 took $rounds review rounds; a second round means the design is in question, so it needs a line 'Human decision: <what the human decided>'."
   return 0
 }
 
