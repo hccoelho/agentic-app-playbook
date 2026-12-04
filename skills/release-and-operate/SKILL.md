@@ -53,7 +53,7 @@ The builder names the tier in its PR; the night confirms it. A change takes the 
 
 ## Server
 
-- **Deploys by tier (human, 2026-12-03):** server changes in tiers 0 to 2 may go live by day once they pass the server's checks (static, unit tests, the compatibility test below, and a different-model review); tier 3 and 4 changes wait for the night and the human's sign-off by name. Every deploy keeps the previous one ready: rollback is one command to the last good deploy, rehearsed once at foundation.
+- **Server deploys go with the night:** by day, server changes go live only on the test server that daytime test builds use (ENGINEERING.md, "Test builds and the server"). Production's server changes only at the night's merge to main, bundled with the app and everything else that passed the gate, whatever the tier. Every deploy keeps the previous one ready: rollback is one command to the last good deploy, rehearsed once at foundation.
 - **Always backward compatible.** App builds reach people at different times, and old versions stay installed for months, so the server never breaks a version still in use. In practice:
   - API changes are additive: add fields and endpoints; never rename, remove or change the meaning or type of one an older app reads. A breaking change is a new endpoint or version, and the old one stays until no supported version uses it.
   - Every app build records the contract it was built against (`packages/contracts`, snapshotted per released build). CI runs the server against every snapshot still supported and fails on any break: the contract-compatibility check (ci/README.md).
