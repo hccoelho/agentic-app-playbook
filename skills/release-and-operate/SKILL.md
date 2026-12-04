@@ -37,7 +37,7 @@ Main is never blocked by the rings. The night merges on the human's sign-off and
 
 The sign-off names a test build, so it covers the commit that build was made from. The release head may differ from it only in tests, docs or CI configuration, which can't change what ships; the night report names both commits and lists the paths between them. Any other difference needs a new test build and sign-off. (Not yet enforced: gate A checks that the sign-off exists, not its commit.)
 
-A change to the day's sign-off (an extra release, a different build) is a new file beside it, `<YYYY-MM-DD>.<label>` (Wattful: `2026-11-26.nov25-releases`), never an edit of the original. The guard reads only the day's file.
+A change to the day's sign-off (an extra release, a different build) is a new file beside it, `<YYYY-MM-DD>.<label>` (for example `<date>.extra-release`), never an edit of the original. The guard reads only the day's file.
 
 ## Risk tiers: what the human approves by name
 

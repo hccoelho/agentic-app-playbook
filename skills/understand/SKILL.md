@@ -80,7 +80,7 @@ Some answers decide the stack and the repo, and are expensive to discover late. 
 - **Environments:** whether testing may share production's data, and which server a TestFlight build talks to.
 - **The usual three:** offline or sync, notifications, money.
 
-Record them under "Bets"; the details wait for each flow's spec. On Wattful, offline and notifications turned out cheap; shared accounts, data volume and retention, environments and a partner's limits did not.
+Record them under "Bets"; the details wait for each flow's spec. In one app, offline and notifications turned out cheap; shared accounts, data volume and retention, environments and a partner's limits did not.
 
 ### The prediction test
 

@@ -25,7 +25,7 @@ Run the app's validate command (`.flow-guard.json`'s `validate_command`, for exa
 
 **Staleness is automatic.** A state goes stale when a file behind it changes after its verified commit: its screen folder (`apps/ios/Features/<screen>/`), the shared files and server code its flow lists, or its fixtures. A stale state counts as unverified, and the release guard refuses a release with a reachable stale state (guards/README.md, gate A). Never clear staleness by hand.
 
-One way to build the validate command: per state id, the source globs that can affect it; an append-only ledger with one entry per capture or look; a capture records `looked: false`, and only a comparison against the spec records `looked: true` with its commit; a state is stale when it has no look or a source changed since that commit. The Verified column is written from the ledger (Wattful: `validate.py` and `record.json`).
+One way to build the validate command: per state id, the source globs that can affect it; an append-only ledger with one entry per capture or look; a capture records `looked: false`, and only a comparison against the spec records `looked: true` with its commit; a state is stale when it has no look or a source changed since that commit. The Verified column is written from the ledger.
 
 ## Step 2: Capture and compare
 
@@ -56,7 +56,7 @@ Every artboard carries a status note the human sees where they look, updated by 
 
 ## Step 4: The human's real account
 
-Once per flow, after its first build, open the flow on the human's real account through the read-only view set up at foundation. Fixtures passed on Wattful while the human's real homes were broken. A difference between fixtures and real data is a finding, and usually a missing state for the flow spec.
+Once per flow, after its first build, open the flow on the human's real account through the read-only view set up at foundation. Fixtures can pass while the human's real data is broken. A difference between fixtures and real data is a finding, and usually a missing state for the flow spec.
 
 ## The record
 
