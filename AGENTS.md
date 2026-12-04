@@ -41,7 +41,7 @@ The human approves final art and every decision listed under Escalation in PRINC
 ## Review pairing
 
 - The reviewer is always a **different model** from the author, and the checker is never the agent that built the change. The model that built a screen never checks, tests or validates it: not the night checker, not the design judge, not the reviewer.
-- Security-sensitive changes (auth, payments, hardware control) also get a security review by the strongest model, in the same night check.
+- Every night's release diff also gets security, privacy and compliance reviews by fresh reviewers on the strongest model, in the same night check, not only auth, payments or hardware control: leaks often come from ordinary code (logs, analytics, a new field in a response).
 - A piece that review has held twice stops and becomes a design question for the human. A review comment that repeats becomes an automatic check (see skills/correct).
 - Agent review never replaces the human's approval for what is their call (Escalation in PRINCIPLES.md).
 
