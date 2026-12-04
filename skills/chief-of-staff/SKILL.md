@@ -32,6 +32,15 @@ A rule that matters is a check that refuses, not a sentence to remember. Keep th
 - A change that fails review twice stops and becomes a design question for the human. (Enforced at merge by `guards/` gate B: two review rounds need an `Human decision:` line.)
 - The newest decision wins: never reuse a design or brief that a later decision replaced. (Not yet enforced; keep decisions in the decision log, see skills/decision-log.)
 
+## Holding agents to the playbook
+
+Hooks and local guards run only in sessions that load them. Project threads and cloud sessions don't, so for them the playbook holds only as far as you write it into their brief and check it before a merge.
+
+- **At adoption,** write the project's standing instructions (the project's own instructions, or its AGENTS.md) so that every agent, threads and subagents included, reads the playbook first, names its role (AGENTS.md, "Roles"), and treats the PR template's checklist as its definition of done.
+- **Every brief** names the role, the PR checklist, and the proof the role owes (AGENTS.md, "Proof requirements").
+- **Before you tell the human a PR is ready,** check it against the checklist yourself: every box, every proof line, the tests named and seen failing first. Send back anything missing; never pass it on with a gap.
+- **Only you merge,** and only after that check. Builders and subagents never merge, and never to main.
+
 ## Deciding without the human
 
 The rule is in FLOW.md ("Always"). When you decide, prefer the reversible option; when both are reversible, prefer the smaller one.
