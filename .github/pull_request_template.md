@@ -1,31 +1,60 @@
-## Summary
-<!-- What changed, in one or two sentences. One idea per PR. -->
+<!--
+Write the top four sections for the human, who often reads them on a phone.
+Use plain words with no code, file or function names. Spell out acronyms.
+Describe what a person using the app sees or gets.
+Technical detail goes under "For reviewers", below.
+-->
 
 ## Why
-<!-- The user question this answers, or the problem it fixes. Link the issue. -->
+<!-- One to three sentences: the problem a person had, or what they asked for. Link the issue. -->
 
-## Trade-offs
-<!-- Security and privacy trade-offs MUST be listed and need human approval. Write "None" if there are none. -->
-- Security:
-- Privacy:
-- Other (performance, size, new dependency, new pattern):
+## How
+<!-- One to three sentences: what is different now, in everyday words.
+Say what someone will notice. If nothing visible changes, say so and say where it shows up later. -->
 
-## Screenshots / video
-<!-- Simulator screenshots of every changed screen. Add a short video if anything moves. -->
+## Validation
+<!-- Before and after screenshots of EVERY area the change touches, embedded so they show inline (not file paths).
+Label each pair: commit, base branch, device, text size. Mark sample or fictional data as SAMPLE.
+Add a large text size (AX5) row for any changed screen. Add a narrated video (60 s at most) if anything moves.
+For a change with no screen (server, data), show the observable effect before and after instead:
+the screen it feeds, a notification, or a response. Say plainly how you checked it. -->
 
-## Offline screenshot
-<!-- Required if this PR touches data: the same screen in airplane mode, showing last known data and its age. Otherwise write "N/A: no data changes". -->
+| Area | Before | After |
+|---|---|---|
+|  |  |  |
 
-## Validation steps
-<!-- Steps a human can repeat to verify this change, with expected results. -->
+**How I checked it:**
 1.
 
-## Size
+## Risks
+<!-- Plain words: what could go wrong for a person using the app, how likely it is, how we would notice, and how we would undo it.
+List any security or privacy trade-off here; it needs the human's approval. Write "None found" only if you looked. -->
+- What could go wrong:
+- How we would notice:
+- How we undo it:
+- Security or privacy trade-off: None
+- Other trade-offs (performance, size, new dependency, new pattern):
+
+---
+
+<details>
+<summary>For reviewers (technical)</summary>
+
+### What changed
+<!-- Files, design, data, compatibility with older app versions and with production code that shares the same database. -->
+
+### Offline
+<!-- Required if this PR touches data: the same screen in airplane mode, showing last known data and its age. Otherwise write "N/A: no data changes". -->
+
+### Tests
+<!-- What ran, pass and fail counts. -->
+
+### Size
 <!-- Stated before building; the night review starts here. -->
 Product code: expected <n>, actual <m> lines
 Review rounds: <n>  <!-- 0 until the night review; the merge guard reads both lines -->
 
-## Checklist (by day, builder)
+### Checklist (by day, builder)
 - [ ] Under ~300 changed lines, or the exception is explained above
 - [ ] Follows the app's `ARCHITECTURE.md`; no new pattern
 - [ ] No secrets or provider tokens in the app; nothing private in logs
@@ -34,8 +63,10 @@ Review rounds: <n>  <!-- 0 until the night review; the merge guard reads both li
 - [ ] Risky or user-visible behaviour is behind a flag (see ENGINEERING.md), or the reason it isn't is stated
 - [ ] Built exactly the approved canvas page; checked against its state ids on more than one screen size; narrated video (60 s at most) above
 
-## Checklist (at night, on the release; FLOW.md step 4)
+### Checklist (at night, on the release; FLOW.md step 4)
 - [ ] Tests, blast radius and screen validation (accessibility and Reduce Motion included) by an agent that did not build it
 - [ ] One independent review by a different model than the author (reviewer: ____ ), size questioned first
 - [ ] Security review done if this touches auth, payments, or hardware control
 - [ ] Human's sign-off record names the test build
+
+</details>
