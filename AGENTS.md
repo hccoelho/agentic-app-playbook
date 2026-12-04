@@ -13,7 +13,7 @@ The table shows a typical mapping; teams may substitute equivalent models.
 | Role | Does | Typical model |
 |---|---|---|
 | Human | Approves the canvas page, tests on the phone, signs off, decides everything under Escalation in PRINCIPLES.md | Human |
-| Chief of staff | Aligns with the human on the canvas, briefs builders, decides what it may, runs the night, reports | Strongest reasoning model |
+| Chief of staff | Sets up the project, aligns with the human on the canvas, briefs builders, keeps the board, merges to the integration branch, runs the night, reports with clear next steps (skills/chief-of-staff, "Your role") | Strongest reasoning model |
 | Builder | One task each, in its own worktree: builds the approved page and shows it running | Fast coding model |
 | Night checker | Runs tests, blast radius and screen validation on work it did not build | A smaller model is enough |
 | Independent reviewer | One review of the day's work at night, starting with the change's size | A different model from the builder: Codex CLI, Claude Fable 5.2, or another model on the machine (skills/night-check) |
