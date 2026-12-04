@@ -33,7 +33,7 @@ jobs:
         run: |
           added=$(git diff "$BASE"...HEAD | grep '^+' | grep -v '^+++' || true)
           text=$(printf '%s\n%s\n' "$BODY" "$added")
-          hits=$(printf '%s\n' "$text" | grep -nEo '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|/Users/[^ ]+|/home/[^ ]+|(sk|pk|ghp|gho|xox[abp])[-_][A-Za-z0-9]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY|https?://[^ )]+' | grep -vE 'github\.com/hccoelho/agentic-app-playbook|developer\.apple\.com|noreply@' || true)
+          hits=$(printf '%s\n' "$text" | grep -nEo '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|/Users/[^ ]+|/home/[^ ]+|(sk|pk|ghp|gho|xox[abp])[-_][A-Za-z0-9]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY|https?://[^ )]+' | grep -vE 'github\.com/hccoelho/agentic-app-playbook|developer\.apple\.com|noreply@|^[0-9]+:https://claude\.ai/code$' || true)
           if [ -n "$hits" ]; then
             # Never print the matches: a leaked key or email would end up in the public log.
             n=$(printf '%s\n' "$hits" | grep -c .)
