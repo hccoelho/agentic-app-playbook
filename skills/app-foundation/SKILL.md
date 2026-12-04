@@ -89,7 +89,7 @@ Seed it with one approved way to do each of these, chosen from INTENT.md's bets 
 
 ## Step 6: The human's real account and the status page
 
-- **Real account:** fixtures can pass while the human's real data is broken. Set up a read-only view of the human's own account that agents can check (with the human's yes, scrubbed in logs), and a canary: a scheduled check that opens the key flow on the human's real data and reports when it fails.
+- **Real account:** fixtures can pass while the human's real data is broken. Set up a read-only view of the human's own account that agents can check (with the human's yes, scrubbed in logs), and a canary: a scheduled check that opens the key flow on the human's real data and reports when it fails, and reports "not run" (never a pass) when the account isn't signed in (skills/night-check, the smoke run).
 - **Status page:** create the live status page now (FLOW.md), generated from the board and the state tables in PROTOTYPE.md rather than written by hand, so it can't drift: per flow, Built, Released, Working, and what's waiting on the human, with a plain legend.
 
 ## The gate
