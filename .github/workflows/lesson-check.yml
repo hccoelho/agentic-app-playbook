@@ -35,7 +35,9 @@ jobs:
           text=$(printf '%s\n%s\n' "$BODY" "$added")
           hits=$(printf '%s\n' "$text" | grep -nEo '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|/Users/[^ ]+|/home/[^ ]+|(sk|pk|ghp|gho|xox[abp])[-_][A-Za-z0-9]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY|https?://[^ )]+' | grep -vE 'github\.com/hccoelho/agentic-app-playbook|developer\.apple\.com|noreply@' || true)
           if [ -n "$hits" ]; then
-            echo "::error::Possible app-specific or private details (emails, paths, keys, links). Remove them or explain in the PR why they are general:"
-            printf '%s\n' "$hits"
+            # Never print the matches: a leaked key or email would end up in the public log.
+            n=$(printf '%s\n' "$hits" | grep -c .)
+            lines=$(printf '%s\n' "$hits" | cut -d: -f1 | sort -un | paste -sd, -)
+            echo "::error::$n possible app-specific or private details (emails, paths, keys, links) in the PR description or added lines; positions in the combined text: $lines. Remove them, and rotate any key that was included."
             exit 1
           fi
