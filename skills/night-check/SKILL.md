@@ -103,7 +103,7 @@ Every finding from every layer gets one of three outcomes. When unsure between t
 
 Use skills/blast-radius to decide the reach of anything you don't fully trust.
 
-A finding about the gate's own scripts (the launcher, a guard, a check) that touches no shipped code is sorted like any other, by what it could let through; if it holds nothing, it becomes a board item for the day.
+A finding about the gate's own scripts (the launcher, a guard, a check) that touches no shipped code is sorted like any other, by what it could let through; if it holds no item, it becomes a board item for the day.
 
 ## The report
 

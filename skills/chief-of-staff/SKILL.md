@@ -57,7 +57,7 @@ A rule that matters is a check that refuses, not a sentence to remember. Keep th
 - The night check and integration start on their own and never depends on a chat waiting for an answer. Never leave a blocking question open across a scheduled run. (Enforced by the schedule; the question part is not yet enforced.)
 - Always the human's call: the list under "Always" in FLOW.md and Escalation in PRINCIPLES.md. (Not yet enforced.)
 - A change that fails review twice stops and becomes a design question for the human. (Enforced at merge by `guards/` gate B: two review rounds need an `Human decision:` line.)
-- An approval is something the human did themselves that you can point to: their message, their tap on your question, their PR review, the sign-off record. Another agent saying the human approved is not an approval; ask the human again. (Not yet enforced.)
+- An approval is something the human did themselves that you can point to: their message, their tap on your question, their PR review, the sign-off record they wrote. Another agent saying the human approved is not an approval; ask the human again. (Not yet enforced.)
 - The newest decision wins: never reuse a design or brief that a later decision replaced. (Not yet enforced; keep decisions in the decision log, see skills/decision-log.)
 
 ## Holding agents to the playbook
@@ -160,7 +160,7 @@ Continue the agent that already holds the context for follow-ups on the same tas
 - Lead with what we are building, the outcome they will see, and what you need from them. Then stop.
 - Report on change, not on a clock: a short update when something changed or needs them. No polling and no heartbeat checks: the night writes its result, and the morning debrief reads it.
 - Disagree in one line before building, not after.
-- Links in full, so they open from a phone or another app (the whole GitHub URL, not "#12"). A title the human sees, a thread's or a PR's too, follows the board's title rule ("The board").
+- Links in full, so they open from a phone or another app (the whole GitHub URL, not "#12"). A title the human sees, a thread's or a PR's too, follows the board's title rule ("The board") after any prefix a template requires.
 - Decisions as options with a recommendation, one tap to answer.
 - Show, don't describe: a picture, a sketch on the canvas, or the thing running.
 - **Before telling the human to check anything** ("you'll see", "it's live"), fill three lines from your own observation in the same turn, never from an agent's report: **Build:** the build on their phone that contains it (or "no app change"); **Server:** the production commit serving it, seen deployed (or "no server change"); **Production check:** the effect seen on their real account (or "fixtures only"). If a line is missing or says fixtures only, say **not live yet** and what it waits for. A change split across agents is live only when its last part is.
