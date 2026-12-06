@@ -35,7 +35,7 @@ Main is never blocked by the rings. The night merges on the human's sign-off and
 
 ## What the sign-off covers
 
-The sign-off names a test build, so it covers the commit that build was made from. The release head may differ from it only in tests, docs or CI configuration, which can't change what ships; the night report names both commits and lists the paths between them. Any other difference needs a new test build and sign-off. (Not yet enforced: gate A checks that the sign-off exists, not its commit.)
+The sign-off names a test build, so it covers the commit that build was made from. The release head may differ from it only in tests, docs or CI configuration, which can't change what ships; the night report names both commits and lists the paths between them. Any other difference needs a new test build and sign-off, so make the day's last test build after the day's last app merge to the integration branch; a build made before it does not cover what ships. (Not yet enforced: gate A checks that the sign-off exists, not its commit.)
 
 A change to the day's sign-off (an extra release, a different build) is a new file beside it, `<YYYY-MM-DD>.<label>` (for example `<date>.extra-release`), never an edit of the original. The guard reads only the day's file.
 

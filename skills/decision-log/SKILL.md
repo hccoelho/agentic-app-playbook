@@ -39,6 +39,12 @@ When a new session continues an existing log, its first row has phase `start`, n
 
 While working, keep it as `decisions.tsv` in the task worktree, or `.audit/<task>.tsv` when several efforts run at once, ignored by git. Task worktrees are deleted when the task ends (AGENTS.md), so before cleanup, save the log and the evidence it points to somewhere that lasts: commit it, attach it to the PR, or copy it to the location the personal config names. Give that location in the hand-back.
 
+## The human's decisions
+
+Every decision the human makes goes in the app repo's decision log the moment they make it: their words quoted exactly, the time, and where they said it (a link to the message or PR). Memory may point to the row but is never the evidence: a decision that is only in memory can't be checked, and memory gets rewritten.
+
+Log it at exactly the scope they approved. A yes to one build, one flow or one night is logged as that, never widened to "always" or to similar cases; a wider scope is a new question.
+
 ## Rules
 
 - Append only. A wrong call gets a new row that supersedes it. Never edit or delete history.

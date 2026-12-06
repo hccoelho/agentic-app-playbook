@@ -1,6 +1,6 @@
 # Running the night
 
-What starts the night check (skills/night-check) on the human's Mac, unattended. A template: prove it on the first app before relying on it.
+What starts the night check (skills/night-check) on the human's Mac, unattended. A template: prove it on the first app before relying on it. The same goes for every later fix to the launcher or a gate script: smoke-run it (a dry run by day, or one stage run by hand) and see it pass before a night depends on it.
 
 ## The launcher
 

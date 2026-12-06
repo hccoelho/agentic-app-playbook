@@ -103,6 +103,8 @@ Every finding from every layer gets one of three outcomes. When unsure between t
 
 Use skills/blast-radius to decide the reach of anything you don't fully trust.
 
+Which findings hold a release is agreed with the human ahead of time, in this table and the app's decision log, never decided on the night by the reviewer that raised it. A finding about the gate's own scripts (the launcher, a guard, a check) can't reach users, so it holds the release only when a second, independent reviewer agrees it could let a bad release through; otherwise it becomes a board item for the day. This stops one reviewer's doubt about the tooling from holding every night's release.
+
 ## The report
 
 Write one night report per run, in the app repo at `docs/nights/<YYYY-MM-DD>.md`:
