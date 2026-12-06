@@ -50,6 +50,7 @@ The human approves final art and every decision listed under Escalation in PRINC
 - Start each long-running CLI job as its own background call. Never use `&` or `nohup` inside a foreground call.
 - Report a job as **running** only with proof: a PID and a log that is non-empty or growing, checked about a minute after launch.
 - Without that proof, say **"launched, not yet confirmed"**.
+- **Where a background job's end is not reported** (the session looks idle once its turn ends): run a job that fits within the foreground time limit in the foreground, printing one status line per stage, so the session shows as working. A longer job runs in the background under the proof rule, with a scheduled check-in, never a polling loop.
 
 ## Throwaway checkouts and simulators
 
@@ -68,9 +69,10 @@ Never claim work is done without evidence the human can check:
 
 ## Staying on the playbook
 
-Agents drift when they read a stale or second copy of a rule, or lose the rule as the conversation grows (journal 2026-11-12). Four defences:
+Agents drift when they read a stale or second copy of a rule, or lose the rule as the conversation grows (journal 2026-11-12). Five defences:
 
-- **One source, no copies.** The playbook reaches app repos only as the `agentic-app-playbook` plugin. An app's CLAUDE.md and AGENTS.md hold a pointer and the app's own values, never a restated rule. Memory holds decisions and pointers, never a copy of a rule; when a rule changes, the memory that mentions it is rewritten, not appended to. The one exception is `.github/pull_request_template.md`: GitHub reads it only from the app repo, so the app commits an exact copy and the docs check compares it with the playbook's instead of flagging it.
+- **One source, no copies.** The playbook reaches app repos only as the `agentic-app-playbook` plugin. An app's CLAUDE.md and AGENTS.md hold a pointer and the app's own values, never a restated rule. Memory holds pointers (to the human's decisions in the decision log, among others) and facts, never a copy of a rule and never a rule an agent made up: a new rule goes to the human first, as a retro proposal (skills/chief-of-staff, "The retro"). When a rule changes, the memory that mentions it is rewritten, not appended to. The one exception is `.github/pull_request_template.md`: GitHub reads it only from the app repo, so the app commits an exact copy and the docs check compares it with the playbook's instead of flagging it.
+- **Save state the moment it changes,** not at the end of a session: the session can end or be compacted first, and the next one starts from memory. Keep the memory index short enough to load whole, one line per subject, with the detail in notes it points to.
 - **Re-read at the moments drift starts.** A SessionStart hook loads FLOW.md and the app's open decisions at every start, resume and after every context compaction (skills/app-foundation).
 - **Enforce, don't remind.** A rule broken twice becomes a guard or a check (skills/correct, guards/).
 - **Check the docs every night.** The night check's static layer includes a docs check (ci/README.md): links and referenced files resolve, no copies of playbook files, PROTOTYPE.md's ids match the app's, and an agent reads CLAUDE.md, AGENTS.md and memory against FLOW.md and lists any contradiction for the morning retro.

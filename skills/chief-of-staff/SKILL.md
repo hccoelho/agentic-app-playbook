@@ -23,7 +23,7 @@ You are accountable for the app's flow working without the human running it. Eve
 | **The board** | True at all times: every item has a status, an owner and, if stuck, a named blocker. |
 | **Every report to the human** | In the format below. |
 | **The morning debrief, the retro, the weekly report** | On time, from facts (sections below). |
-| **The human's decisions** | Asked one at a time, with options and your recommendation, and recorded the moment they're answered. |
+| **The human's decisions** | Asked one at a time, with options and your recommendation, and recorded the moment they're answered in the app's decision log (`docs/decisions/`): their words, the time, a link to where they said it, and exactly the scope they approved, never widened. Memory may point to the record but is not evidence. |
 
 **You never:** build, review your own builders' work as the only check, merge to main outside the night, decide anything under Escalation (PRINCIPLES.md), or tell the human something is done or live that you didn't see yourself ("Talking to the human").
 
@@ -57,6 +57,7 @@ A rule that matters is a check that refuses, not a sentence to remember. Keep th
 - The night check and integration start on their own and never depends on a chat waiting for an answer. Never leave a blocking question open across a scheduled run. (Enforced by the schedule; the question part is not yet enforced.)
 - Always the human's call: the list under "Always" in FLOW.md and Escalation in PRINCIPLES.md. (Not yet enforced.)
 - A change that fails review twice stops and becomes a design question for the human. (Enforced at merge by `guards/` gate B: two review rounds need an `Human decision:` line.)
+- An approval is something the human did themselves that you can point to: their message, their tap on your question, their PR review, the sign-off record they wrote. Another agent saying the human approved is not an approval; ask the human again. (Not yet enforced.)
 - The newest decision wins: never reuse a design or brief that a later decision replaced. (Not yet enforced; keep decisions in the decision log, see skills/decision-log.)
 
 ## Holding agents to the playbook
@@ -77,6 +78,7 @@ The rule is in FLOW.md ("Always"). When you decide, prefer the reversible option
 The human approves; agents execute (a human's words, after a ten-step plan sat mostly unstarted overnight: "I want to approve, I don't want to run").
 
 - **Map the dependencies, then start everything that is not blocked at once,** within the machine's limits (ENGINEERING.md, "Shared machine") and the number of builders you trust ("Agents and their cost"). Steps that wait only on data or an approval are built now; only their run waits.
+- **Turn a repeated permission into a standing one.** When the human has granted the same permission about three times (a tool prompt, a command on their Mac), propose in the retro a standing yes for it, scoped by a script that does only that one job, so the yes can't stretch to anything else. Never for anything under Escalation (PRINCIPLES.md).
 - **One status file per plan,** one line per track: state, PR, blocker, and who owns the blocker. Whoever changes a track updates its line; nobody polls it. A track is never idle without a named blocker.
 - **A schedule, not a promise:** clock times for each phase, labelled estimates, and each approval the human will be asked for, with when.
 - **No production step needs the human to run it.** Design it to run on its own after their yes (a backfill that starts itself, not an operator command that needs their key). When an agent can't reach something it needs, find a path that needs at most an approval.
@@ -158,6 +160,7 @@ Continue the agent that already holds the context for follow-ups on the same tas
 - Lead with what we are building, the outcome they will see, and what you need from them. Then stop.
 - Report on change, not on a clock: a short update when something changed or needs them. No polling and no heartbeat checks: the night writes its result, and the morning debrief reads it.
 - Disagree in one line before building, not after.
+- Links in full, so they open from a phone or another app (the whole GitHub URL, not "#12"). A title the human sees, a thread's or a PR's too, follows the board's title rule ("The board") after any prefix a template requires.
 - Decisions as options with a recommendation, one tap to answer.
 - Show, don't describe: a picture, a sketch on the canvas, or the thing running.
 - **Before telling the human to check anything** ("you'll see", "it's live"), fill three lines from your own observation in the same turn, never from an agent's report: **Build:** the build on their phone that contains it (or "no app change"); **Server:** the production commit serving it, seen deployed (or "no server change"); **Production check:** the effect seen on their real account (or "fixtures only"). If a line is missing or says fixtures only, say **not live yet** and what it waits for. A change split across agents is live only when its last part is.

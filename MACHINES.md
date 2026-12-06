@@ -11,7 +11,7 @@ Two places, joined by GitHub. Work moves between them only as commits, PRs and f
   1. **Apple's tools:** building the iOS app, the simulator (screenshots, videos, tap-throughs, the night's UI checks), performance capture, and signing. They only run on macOS.
   2. **Anything signed in as the human:** their apps, browser sessions, keychain, Apple ID and personal accounts. By default, the human's credentials never go to the cloud.
 
-A project thread hands a Mac step to the Mac through a Remote Control session, which the human approves once per folder. That session's subagents run on the Mac too. The night run is started by launchd on the Mac (night/README.md).
+A project thread hands a Mac step to the Mac through a Remote Control session, which the human approves once per folder. That session's subagents run on the Mac too. Start it in the narrowest folder that holds the app repo and its task checkouts, never one that also holds other apps or personal files: everything the session starts can reach them. The night run is started by launchd on the Mac (night/README.md).
 
 ## Credentials
 
