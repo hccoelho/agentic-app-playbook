@@ -10,7 +10,7 @@ How one person builds and runs mobile apps with autonomous AI agents doing most 
 
 - **The human decides what is right; agents prove it's built right.** The human's time goes to product calls and to using the app; agents do the building, checking and reporting.
 - **Look by day, check by night.** By day, work lands fast on an integration branch and goes straight to the human's phone for feedback. At night, agents run a strict gate (CI, design matching, regression, performance, security, App Store readiness, and review by a different model than the builder), and only what passes is merged to `main`. See [FLOW.md](FLOW.md).
-- **The builder never checks its own work.** Reviews, design judgment and validation come from other agents and other models.
+- **The builder demonstrates the result. Independent agents certify it.** Reviews, design judgment and validation come from other agents and other models.
 - **Rules the machine enforces, not rules agents must remember.** Hooks and a guard script block releases without the human's sign-off, and re-inject the flow after every compaction, because agents drift.
 - **The human approves anything that can't be undone:** releases, data changes, money, the store, anything public in their name ([PRINCIPLES.md](PRINCIPLES.md), Escalation).
 - **The process improves itself.** A daily retro proposes at most two changes, including a token saving each week, and the human picks.
@@ -19,6 +19,7 @@ How one person builds and runs mobile apps with autonomous AI agents doing most 
 
 | | |
 |---|---|
+| [PRODUCT.md](PRODUCT.md) | Phase exit criteria, evidence and engineering health. |
 | [FLOW.md](FLOW.md) | The daily flow: align, build, phone by day; check and integrate at night. Start here. |
 | [MACHINES.md](MACHINES.md) | Where work runs (a default you can change): the cloud for thinking and Linux work, the Mac for Apple tools and anything signed in as the human. |
 | [PRINCIPLES.md](PRINCIPLES.md) | Ranked principles, and what always goes to the human. |

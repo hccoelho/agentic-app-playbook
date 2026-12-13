@@ -33,11 +33,15 @@ stage() { # name, prompt, extra args
 }
 
 VERDICT='{"type":"object","required":["release","held","report"],"properties":{"release":{"type":"array","items":{"type":"string"}},"held":{"type":"array","items":{"type":"string"}},"report":{"type":"string"}}}'
-stage check "Run the night check (skills/night-check) on the integration branch. Write the night report. Return the items to release, the items held, and the report path." --json-schema "$VERDICT" || true
-if ! jq -e '.structured_output.release' "$LOG_DIR/check.json" >/dev/null 2>&1; then
-  echo "The check gave no verdict; nothing is released tonight." > "$LOG_DIR/summary.txt"
+if stage check "Run the night check (skills/night-check) on the integration branch. Write the night report with the tested revision. Return the items to release, items held and report path. This launcher holds the entire candidate on any block." --json-schema "$VERDICT" &&
+  jq -e '
+    .is_error != true and (.structured_output |
+      (.release | type == "array" and length > 0 and all(.[]; type == "string" and test("\\S"))) and
+      .held == [] and (.report | type == "string" and test("\\S")))
+  ' "$LOG_DIR/check.json" >/dev/null 2>&1; then
+  stage integrate "Follow FLOW.md step 5 using $LOG_DIR/check.json. Confirm sign-off and the exact passing revision in the report. Stop on drift. Never edit the candidate during integration." || true
 else
-  stage integrate "Integrate tonight's verified items as listed in $LOG_DIR/check.json (FLOW.md step 5). Release only those items." || true
+  echo "No complete, unblocked release verdict. Skipping integration." > "$LOG_DIR/summary.txt"
 fi
 # Token and cost table for the retro: one line per stage from the -p results.
 for f in "$LOG_DIR"/check.json "$LOG_DIR"/integrate.json; do

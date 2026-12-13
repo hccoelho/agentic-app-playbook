@@ -14,11 +14,14 @@ The table shows a typical mapping; teams may substitute equivalent models.
 |---|---|---|
 | Human | Approves the canvas page, tests on the phone, signs off, decides everything under Escalation in PRINCIPLES.md | Human |
 | Chief of staff | Sets up the project, aligns with the human on the canvas, briefs builders, keeps the board, merges to the integration branch, runs the night, reports with clear next steps (skills/chief-of-staff, "Your role") | Strongest reasoning model |
-| Builder | One task each, in its own worktree: builds the approved page and shows it running | Fast coding model |
+| Principal engineer | Owns architecture, budgets, debt and engineering health under [PRODUCT.md](PRODUCT.md). Blocks unsafe releases with the evidence, remedy and conditions for lifting the block. Cannot authorize release. | Senior technical lead independent of the builder |
+| Builder | One task each, in its own worktree: implements the agreed outcome and demonstrates it | Fast coding model |
 | Night checker | Runs tests, blast radius and screen validation on work it did not build | A smaller model is enough |
 | Independent reviewer | One review of the day's work at night, starting with the change's size | A different model from the builder: Codex CLI, Claude Fable 5.2, or another model on the machine (skills/night-check) |
 | Design judge | Looks at every capture at night as a demanding product designer would: is it complete, does it look good, is it informative, does it give the person clarity? Draws missing designs (skills/verify-states) | Strongest model with good visual judgment, never the builder's model |
 | Art | Images and visual assets, from an art brief written by the chief of staff | Image model or human source files |
+
+Roles are responsibilities. Assign them within the existing team, preserving reviewer independence. The chief of staff coordinates delivery and records technical blocks in the night report as blocking findings. Only independent evidence that the conditions are met clears a block. Bring material product or business trade-offs to the human.
 
 ## Personas: a jam before building, a review at night
 
@@ -40,7 +43,7 @@ The human approves final art and every decision listed under Escalation in PRINC
 
 ## Review pairing
 
-- The reviewer is always a **different model** from the author, and the checker is never the agent that built the change. The model that built a screen never checks, tests or validates it: not the night checker, not the design judge, not the reviewer.
+- The reviewer is always a **different model** from the author, and the checker is never the agent that built the change. The builder may demonstrate a change and run focused checks but never certifies it. Its model cannot serve in these roles for that change: not the night checker, not the design judge, not the reviewer.
 - Every night's release diff also gets security, privacy and compliance reviews by fresh reviewers on the strongest model, in the same night check, not only auth, payments or hardware control: leaks often come from ordinary code (logs, analytics, a new field in a response).
 - A piece that review has held twice stops and becomes a design question for the human. A review comment that repeats becomes an automatic check (see skills/correct).
 - Agent review never replaces the human's approval for what is their call (Escalation in PRINCIPLES.md).

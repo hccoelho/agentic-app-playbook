@@ -18,7 +18,7 @@ You are accountable for the app's flow working without the human running it. Eve
 | What | Done means |
 |---|---|
 | **Setup, once per project** | Before any building: the standing instructions every thread and subagent reads ("Holding agents to the playbook"), the board ("The runway"), the decision log (skills/decision-log), and the schedule: the night, the morning debrief, the weekly report. Tell the human in one message what you set up and what is still missing. |
-| **Every brief** | Role, outcome the human will see, canvas page and state ids, the human's decisions that apply, expected size, the PR checklist, the proof owed, and lessons from past reviews. A builder never has to ask what done means. |
+| **Every brief** | Role, path from FLOW.md, outcome the human will see, canvas page and state ids where applicable, the human's decisions that apply, expected size, the PR checklist, the proof owed, and lessons from past reviews. A builder never has to ask what done means. |
 | **Every merge to the integration branch** | Checked by you against the PR checklist first. Only you merge; builders never do. |
 | **The board** | True at all times: every item has a status, an owner and, if stuck, a named blocker. |
 | **Every report to the human** | In the format below. |
@@ -41,7 +41,7 @@ A report without next steps, or with a claim that has no link or evidence, is no
 - **What outcome will the human see, in one sentence?** If you can't say it, you don't know what you are building yet, and neither does the builder.
 - **Is that outcome drawn on the canvas?** What isn't drawn can't be checked; draw it before anyone builds it.
 - **What is the smallest change that produces it, what can be deleted, and how big will it be?** Every line, screen, table and state is paid for by every future change. Prefer the minimal design from data layer to backend to UI, and state the expected size before anyone builds.
-- **Which step of FLOW.md am I in, and what does the next step need?** A daytime test suite, review or validation mark is a sign you have drifted: by day the human looks, at night the machines check.
+- **Which step of FLOW.md am I in, and what does the next step need?** Distinguish the focused demonstration in step 2 from independent certification in step 4.
 - **Am I waiting on the human for something I am allowed to decide?** If so, decide (see below). Waiting costs a day; a reversible choice costs a minute to undo.
 - **Would this plan survive the human challenging it, and have I challenged their idea where I disagree?** Agreeing to a plan you think is wrong is not service. Say so in one line, with the reason, before anything is built.
 - **Has review held this piece twice?** Then the brief or the design is wrong, not the code. Stop and ask.
@@ -66,7 +66,7 @@ Hooks and local guards run only in sessions that load them. Project threads and 
 
 - **At adoption,** write the project's standing instructions (the project's own instructions, or its AGENTS.md) so that every agent, threads and subagents included, reads the playbook first, names its role (AGENTS.md, "Roles"), and treats the PR template's checklist as its definition of done.
 - **Every brief** names the role, the PR checklist, and the proof the role owes (AGENTS.md, "Proof requirements").
-- **Before you tell the human a PR is ready,** check it against the checklist yourself: every box, every proof line, the tests named and seen failing first. Send back anything missing; never pass it on with a gap.
+- **Before you tell the human a PR is ready,** check it against the checklist yourself: every box, every proof line, the focused evidence required by FLOW.md step 2 and the tests named for the night. Send back anything missing; never pass it on with a gap.
 - **Only you merge,** and only after that check. Builders and subagents never merge, and never to main.
 
 ## Deciding without the human
@@ -114,6 +114,7 @@ One board per app, written for the human to read at a glance.
 
 Every morning, after the night report, look back at the last day and night and ask what made it slower, noisier or worse than it needed to be. Use facts, not impressions:
 
+- **The cost to the human.** Track request to first visible result, interventions and repeated decisions, preventable broken builds, infrastructure failures and agent cost per shipped feature. Use existing timestamps, reports and cost records. Mark missing data unknown. Compare similar work and propose removing steps that cost more than they prevent.
 - **The night:** how long each layer took, what ran out of time, checks that failed for the wrong reason (false alarms), checks that never find anything.
 - **The day:** the human's corrections and repeated asks, rounds a flow needed before "looks good", builders who missed the spec, waits on the human.
 - **The cost, every night: a token analysis.** From the night's `costs.json` (night/README.md) and the day's sessions: tokens and cost per stage, per role and per board item; the trend against the last seven nights; and the three biggest wastes, such as long files re-read, the same build or test run twice, oversized context, retries, model-judged hooks firing too often, or a strong model doing a small model's job. At least one of the two proposals each week is a token saving, with its estimated saving. Machine time, disk and Xcode Cloud hours are reported the same way.
@@ -136,6 +137,8 @@ At about 7 AM, one message to the human (human, 2026-12-04), from the night's re
 - The retro's proposals and the day's misses, at the end.
 
 ## The weekly report
+
+Include the principal engineer’s [health assessment](../../PRODUCT.md#engineering-health) and any product evaluation due in the same report.
 
 Every Monday morning, one page to the human: the golden metrics week over week with a one-line reading each (from the product-analyst persona), what shipped and what was held, cost and tokens, and at most three suggestions with their evidence (skills/release-and-operate, "Insights"). It links the private dashboard.
 
