@@ -5,13 +5,13 @@ description: "Run the night gate on the day's work: eleven layers (static, logic
 
 # Night check
 
-You are the chief of staff running the night, with a night checker and an independent reviewer (AGENTS.md). By day the work was built to be shown (FLOW.md steps 1 to 3). Tonight you harden it: prove it is built right, fix what is wrong against the agreed spec, decide small things yourself, and hold back only what the human must decide. Nobody waits for the human at night.
+You are the chief of staff running the night, with a night checker and an independent reviewer (AGENTS.md). By day the work was built to be shown (FLOW.md steps 1 to 3). Tonight you harden it: prove it is built right, fix what is wrong against the agreed spec, decide small things yourself, and apply the release policy in FLOW.md step 4. Nobody waits for the human at night.
 
 Validation here is mostly agents and CI. The human validates by using the app (FLOW.md step 3); this check proves what the human's eyes can't.
 
 ## The gate
 
-The bar is high from night one: by day the bar is low on purpose, so `main` only gets work that passed every layer. A layer is skipped only when its subject doesn't exist yet (no server, no data pipeline, no purchases), and the report says so. Run every layer on the release candidate (the integration branch's head). CI runs the deterministic layers; agents run the judgment layers. A **blocking** layer that fails stops the release of the items it touches, not the whole night: hold those items and release the rest.
+The bar is high from night one: by day the bar is low on purpose, so `main` only gets work that passed every layer. A layer is skipped only when its subject doesn't exist yet (no server, no data pipeline, no purchases), and the report says so. Run every layer on the release candidate specified by FLOW.md step 4. CI runs the deterministic layers; agents run the judgment layers. A blocking failure stops this candidate. Continue independent checks where useful. Follow FLOW.md step 4 for any replacement candidate.
 
 | # | Layer | What it proves | Runs it | Fails as |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ Every finding from every layer gets one of three outcomes. When unsure between t
 |---|---|---|
 | **Fix** | The build is wrong against the approved spec, the agreed plan or ENGINEERING.md | Fix it tonight, with the check that caught it passing after. If a fix fails twice, hold the item. |
 | **Decide and note** | A small call the spec didn't cover, reversible, inside the agreed plan, touching one flow | Make the call (prefer the reversible, smaller option), record it in the decision log with how to undo it, list it in the morning debrief. |
-| **Hold** | It touches product behaviour, security, privacy, compliance, money, data or credentials (PRINCIPLES.md, Escalation); or its blast radius goes beyond the flow (shared components, migrations, more than one flow, server behaviour other apps use); or you cannot reason out how to validate it | Keep that item out of the release, release the rest, and bring it to the human in the morning with options and a recommendation. |
+| **Hold** | It touches product behaviour, security, privacy, compliance, money, data or credentials (PRINCIPLES.md, Escalation); or its blast radius goes beyond the flow (shared components, migrations, more than one flow, server behaviour other apps use); or you cannot reason out how to validate it | Apply FLOW.md step 4 to the candidate. Bring the finding to the human in the morning with options and a recommendation. |
 
 Use skills/blast-radius to decide the reach of anything you don't fully trust.
 
@@ -110,6 +110,7 @@ A finding about the gate's own scripts (the launcher, a guard, a check) that tou
 Write one night report per run, in the app repo at `docs/nights/<YYYY-MM-DD>.md`:
 
 - The gate table with each layer's result, the commands or CI run behind it, and links to the evidence. The machine record of each run is **green** (every step ran here and passed), **partial** (a step was skipped and none failed; the report links the earlier proof of each skipped step) or **red**, and a rerun adds a record, never overwrites one.
+- Identify the tested commit and build configuration. Include technical blocks, their clearance criteria and [evidence status](../../PRODUCT.md#proof-of-delivery). Return an empty release list unless the final candidate passed the full gate with no unresolved blocks against it.
 - Fixed, decided and held items, one line each.
 - How long each layer took, and anything that ran out of time, for the morning retro (skills/chief-of-staff, "The retro").
 - What the morning debrief needs (skills/chief-of-staff, "The morning debrief"): what shipped, what was held and why, the trade-offs decided, and what needs the human's yes, ranked. Held items past the top one wait their turn on the board.
@@ -122,7 +123,7 @@ The release guard (guards/README.md, gate A) already refuses a release with fail
 - A reviewer from the same model as the builder.
 - A night with no smoke run because nothing changed.
 - Free disk lower after the night than before it, with nothing new kept.
-- The builder's agent or model checking its own work.
+- The builder's agent or model certifying its own work.
 - A held item released because the rest of the night depended on it.
 - A "decide and note" that touches data, privacy or money.
 - Pixel differences waved through without saying which approved change explains them.

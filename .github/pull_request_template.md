@@ -47,7 +47,7 @@ List any security or privacy trade-off here; it needs the human's approval. Writ
 <!-- Required if this PR touches data: the same screen in airplane mode, showing last known data and its age. Otherwise write "N/A: no data changes". -->
 
 ### Tests
-<!-- What ran, pass and fail counts. -->
+<!-- What ran, pass and fail counts. Separate Verified, Inferred and Unknown claims. Give each material gap or debt an owner and next check. -->
 
 ### Size
 <!-- Stated before building; the night review starts here. -->
@@ -61,12 +61,12 @@ Review rounds: <n>  <!-- 0 until the night review; the merge guard reads both li
 - [ ] No dead code; no new dependency without a written reason
 - [ ] Privacy screen, label, manifest, and policy updated if data collection or a data processor changed
 - [ ] Risky or user-visible behaviour is behind a flag (see ENGINEERING.md), or the reason it isn't is stated
-- [ ] Built exactly the approved canvas page; checked against its state ids on more than one screen size; narrated video (60 s at most) above
+- [ ] Demonstrated the agreed result under FLOW.md step 2, including launch and relevant installation conditions for app builds
 
 ### Checklist (at night, on the release; FLOW.md step 4)
 - [ ] Tests, blast radius and screen validation (accessibility and Reduce Motion included) by an agent that did not build it
 - [ ] One independent review by a different model than the author (reviewer: ____ ), size questioned first
 - [ ] Security review done if this touches auth, payments, or hardware control
-- [ ] Human's sign-off record names the test build
+- [ ] Final candidate matches the passing report, all technical blocks cleared and required sign-off recorded
 
 </details>

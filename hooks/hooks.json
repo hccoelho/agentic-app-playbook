@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "prompt",
-            "prompt": "The builder wants to stop. Allow it only if its last messages include a narrated video path (or a screenshot with a reason nothing moves) and a line saying which state ids it checked against the canvas, on which screen sizes. Otherwise say what is missing."
+            "prompt": "The builder wants to stop. Require the focused result and any evidence gaps. For work with no UI accept observable before and after evidence. For UI work allow it only if its last messages include a narrated video path (or a screenshot with a reason nothing moves) and a line saying which state ids it checked against the canvas, on which screen sizes. Otherwise say what is missing."
           }
         ]
       },
@@ -36,7 +36,7 @@
         "hooks": [
           {
             "type": "prompt",
-            "prompt": "A task is being marked complete. Allow it only if the conversation shows its evidence: for a build, the video and the state ids checked; for a night layer, its command, result and evidence path; for a fix, the failing check before and the passing check after. Otherwise say what evidence is missing."
+            "prompt": "A task is being marked complete. Allow it only if the conversation shows its evidence: for UI work, state ids and a video or a screenshot when static, for non-UI work, observable before and after results, for a night layer, its command, result and evidence path; for a fix, the failing check before and the passing check after or an explicit unverified condition with the next check and owner. Never treat missing evidence as a pass. Otherwise say what evidence is missing."
           }
         ]
       }

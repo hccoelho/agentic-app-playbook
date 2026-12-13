@@ -62,6 +62,14 @@ In practice:
 - Risky or user-visible behaviour ships behind a flag until it's proven, then the flag is removed (see ENGINEERING.md).
 - Prefer changes that can be rolled back without a data migration.
 
+## Responsibilities across all six principles
+
+**Protect the human's attention.** Before asking, check the repository, decision log, available conversations and past successful work. Bring unresolved choices with a recommendation, evidence and something concrete to evaluate. Every recurring process step must justify its cost. Replace reminders with automated checks when possible.
+
+**Engineering owns technical quality.** Product approval never constitutes technical approval. Agents identify risks, maintain the architecture and prove the outcome without waiting for the human to ask. Follow [the product standards](PRODUCT.md).
+
+Reduce scope, simplify, defer work or move the date before compromising these limits. Never mislead users, misstate evidence, silently change agreed behaviour or hide debt. Never knowingly ship a broken core journey, defer critical security, collect unnecessary or undisclosed data, put data integrity at unacceptable risk or make irreversible production changes without appropriate safeguards. Assign every material risk to someone.
+
 ## Escalation
 
 Always the human's call; never act on your own for:
